@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitLife | Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>FitLife | Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
 
     <style>
         body {
             background: #101210;
-            color: #fff;
+            color: white;
             font-family: Arial, sans-serif;
             margin: 0;
         }
@@ -36,8 +36,8 @@
         .logout {
             background: #b5f532;
             color: #101210;
-            padding: 12px 22px;
             border: none;
+            padding: 12px 22px;
             border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
@@ -46,17 +46,13 @@
         .welcome {
             background: #191e19;
             border: 1px solid #303730;
-            border-radius: 15px;
             padding: 30px;
+            border-radius: 15px;
             margin-top: 40px;
         }
 
         .welcome span, .menu h3 {
             color: #b5f532;
-        }
-
-        .role {
-            font-weight: bold;
         }
 
         .menu {
@@ -69,8 +65,8 @@
         .menu a {
             background: #191e19;
             border: 1px solid #303730;
-            border-radius: 12px;
             padding: 25px;
+            border-radius: 12px;
             color: white;
             text-decoration: none;
             transition: 0.3s;
@@ -83,60 +79,97 @@
 
         .menu p {
             color: #a5ada4;
-            line-height: 1.5;
         }
     </style>
 </head>
 
 <body>
 
-    <main class="dashboard">
+<main class="dashboard">
 
-        <header class="topbar">
-            <div class="logo">FITLIFE.</div>
-            <button class="logout" id="logoutBtn">Logout</button>
-        </header>
+    <header class="topbar">
+        <div class="logo">FITLIFE.</div>
+        <button class="logout" id="logoutBtn">Logout</button>
+    </header>
 
-        <section class="welcome">
-            <h1>Welcome, <span id="userName">User</span>!</h1>
-            <p>Your fitness journey starts here.</p>
-            <p>Account Type: <span class="role" id="userRole">MEMBER</span></p>
-        </section>
+    <section class="welcome">
+        <h1>Welcome, <span id="userName">User</span>!</h1>
+        <p>Your fitness journey starts here.</p>
+        <p>Account Type: <span id="userRole">MEMBER</span></p>
+    </section>
 
-        <h2>FITLIFE DASHBOARD</h2>
+    <h2>FITLIFE DASHBOARD</h2>
 
-        <div class="menu">
+    <div class="menu">
 
-            <a href="members.html" id="membersMenu">
-                <h3>Members</h3>
-                <p>Manage gym members and member details.</p>
-            </a>
+        <a href="members.html" id="membersMenu">
+            <h3>Members</h3>
+            <p>Manage gym members.</p>
+        </a>
 
-            <a href="trainer.html">
-                <h3>Trainers</h3>
-                <p>View and manage gym trainers.</p>
-            </a>
+        <a href="trainers.html">
+            <h3>Trainers</h3>
+            <p>View and manage trainers.</p>
+        </a>
 
-            <a href="workout.html">
-                <h3>Workouts</h3>
-                <p>Explore workout programs.</p>
-            </a>
+        <a href="workouts.html">
+            <h3>Workouts</h3>
+            <p>Explore workout programs.</p>
+        </a>
 
-            <a href="membership.html">
-                <h3>Memberships</h3>
-                <p>Manage membership plans.</p>
-            </a>
+        <a href="memberships.html">
+            <h3>Memberships</h3>
+            <p>Manage membership plans.</p>
+        </a>
 
-            <a href="payment.html">
-                <h3>Payments</h3>
-                <p>View payment records.</p>
-            </a>
+        <a href="payments.html">
+            <h3>Payments</h3>
+            <p>View payment records.</p>
+        </a>
 
-        </div>
+        <a href="appointments.html">
+            <h3>Appointments</h3>
+            <p>Manage gym appointments.</p>
+        </a>
 
-    </main>
+        <a href="attendance.html">
+            <h3>Attendance</h3>
+            <p>Track gym attendance.</p>
+        </a>
 
-    <script src="js/admin.js"></script>
+    </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const userData = localStorage.getItem("fitlifeUser");
+
+    if (!userData) {
+        window.location.href = "auth.html";
+        return;
+    }
+
+    const user = JSON.parse(userData);
+    const role = (user.role || "MEMBER").toUpperCase();
+
+    document.getElementById("userName").textContent =
+        user.name || "User";
+
+    document.getElementById("userRole").textContent = role;
+
+    if (role !== "ADMIN") {
+        document.getElementById("membersMenu").style.display = "none";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+        localStorage.removeItem("fitlifeUser");
+        window.location.href = "auth.html";
+    });
+
+});
+</script>
 
 </body>
 </html>
