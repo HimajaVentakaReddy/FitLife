@@ -1,4 +1,3 @@
-
 (() => {
     const user = JSON.parse(localStorage.getItem("fitlifeUser") || "null");
 
@@ -27,3 +26,4 @@
     alert("Admin access required!");
     location.replace("member-dashboard.html");
 })();
+PS C:\Users\pushp\FitLife> 
