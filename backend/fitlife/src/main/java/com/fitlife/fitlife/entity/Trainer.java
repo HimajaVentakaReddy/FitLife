@@ -18,10 +18,9 @@ public class Trainer {
     private String email;
 
     private String phone;
-
     private String specialization;
 
-    private int experienceYears;
+    private Integer experienceYears;
 
     private String status;
 
@@ -29,7 +28,7 @@ public class Trainer {
     }
 
     public Trainer(String name, String email, String phone,
-                   String specialization, int experienceYears,
+                   String specialization, Integer experienceYears,
                    String status) {
         this.name = name;
         this.email = email;
@@ -79,11 +78,11 @@ public class Trainer {
         this.specialization = specialization;
     }
 
-    public int getExperienceYears() {
+    public Integer getExperienceYears() {
         return experienceYears;
     }
 
-    public void setExperienceYears(int experienceYears) {
+    public void setExperienceYears(Integer experienceYears) {
         this.experienceYears = experienceYears;
     }
 

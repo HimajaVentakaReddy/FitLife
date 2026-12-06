@@ -1,35 +1,19 @@
 
-// ==========================================
-// FITLIFE TRAINER MANAGEMENT SYSTEM
-// ==========================================
-
-
-// GET HTML ELEMENTS
+const API_URL = "https://fitlife-1-znar.onrender.com/api/trainers";
 
 const trainerModal = document.getElementById("trainerModal");
-
 const trainerForm = document.getElementById("trainerForm");
-
 const trainerGrid = document.getElementById("trainerGrid");
-
 const addTrainerBtn = document.getElementById("addTrainerBtn");
-
 const closeModal = document.getElementById("closeModal");
-
 const cancelModal = document.getElementById("cancelModal");
-
 const searchInput = document.getElementById("searchInput");
-
 const specializationFilter = document.getElementById("specializationFilter");
-
 const availabilityFilter = document.getElementById("availabilityFilter");
-
 const formMessage = document.getElementById("formMessage");
 
+let trainers = [];
 let editingTrainerId = null;
-
-
-// CURRENT DATE
 
 const today = new Date();
 
@@ -40,117 +24,65 @@ document.getElementById("currentDate").textContent =
         year: "numeric"
     });
 
+// API REQUEST
 
-// DEMO TRAINERS
+async function apiRequest(url, method = "GET", data = null) {
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
 
-const demoTrainers = [
-
-    {
-        id: 1,
-        name: "Vikram Sharma",
-        email: "vikram@fitlife.com",
-        phone: "9876543210",
-        specialization: "Strength Training",
-        experience: 5,
-        gender: "Male",
-        availability: "Available",
-        description: "Expert in strength training and muscle building."
-    },
-
-    {
-        id: 2,
-        name: "Sneha Reddy",
-        email: "sneha@fitlife.com",
-        phone: "9876543211",
-        specialization: "Yoga",
-        experience: 4,
-        gender: "Female",
-        availability: "Available",
-        description: "Certified yoga instructor focusing on flexibility."
-    },
-
-    {
-        id: 3,
-        name: "Arjun Kumar",
-        email: "arjun@fitlife.com",
-        phone: "9876543212",
-        specialization: "Cardio",
-        experience: 6,
-        gender: "Male",
-        availability: "Unavailable",
-        description: "Specialist in cardio fitness and endurance."
-    },
-
-    {
-        id: 4,
-        name: "Priya Nair",
-        email: "priya@fitlife.com",
-        phone: "9876543213",
-        specialization: "Zumba",
-        experience: 3,
-        gender: "Female",
-        availability: "Available",
-        description: "Energetic Zumba trainer with group fitness experience."
-    },
-
-    {
-        id: 5,
-        name: "Rahul Verma",
-        email: "rahul@fitlife.com",
-        phone: "9876543214",
-        specialization: "CrossFit",
-        experience: 7,
-        gender: "Male",
-        availability: "Available",
-        description: "Experienced CrossFit and functional fitness coach."
-    },
-
-    {
-        id: 6,
-        name: "Ananya Rao",
-        email: "ananya@fitlife.com",
-        phone: "9876543215",
-        specialization: "Nutrition",
-        experience: 4,
-        gender: "Female",
-        availability: "Unavailable",
-        description: "Provides nutrition guidance and healthy diet planning."
+    if (data) {
+        options.body = JSON.stringify(data);
     }
 
-];
+    const response = await fetch(url, options);
 
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "API Error: " + response.status);
+    }
 
-// LOAD TRAINERS FROM BROWSER STORAGE
+    if (response.status === 204) return null;
 
-let trainers = JSON.parse(localStorage.getItem("fitlifeTrainers"));
+    const text = await response.text();
 
-if (!Array.isArray(trainers)) {
+    if (!text) return null;
 
-    trainers = demoTrainers;
-
-    saveTrainers();
-
+    try {
+        return JSON.parse(text);
+    } catch {
+        return text;
+    }
 }
 
+// LOAD TRAINERS
 
-// SAVE TRAINERS
-
-function saveTrainers() {
-
-    localStorage.setItem(
-        "fitlifeTrainers",
-        JSON.stringify(trainers)
-    );
-
+async function loadTrainers() {
+    try {
+        trainers = await apiRequest(API_URL) || [];
+        displayTrainers();
+    } catch (error) {
+        console.error("Load Error:", error);
+        alert("Unable to load trainers. Please refresh the page.");
+    }
 }
 
+// AVAILABILITY
 
-// SAFELY DISPLAY TEXT
+function getAvailability(trainer) {
+    return trainer.status === "Inactive" ||
+           trainer.status === "Unavailable"
+        ? "Unavailable"
+        : "Available";
+}
+
+// SAFE TEXT
 
 function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, function (character) {
-
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -160,63 +92,42 @@ function escapeHTML(value) {
         };
 
         return entities[character];
-
     });
-
 }
 
-
-// UPDATE TRAINER STATISTICS
+// STATISTICS
 
 function updateStatistics() {
+    const available = trainers.filter(
+        trainer => getAvailability(trainer) === "Available"
+    ).length;
 
-    const available = trainers.filter(function (trainer) {
-        return trainer.availability === "Available";
-    }).length;
-
-    const unavailable = trainers.filter(function (trainer) {
-        return trainer.availability === "Unavailable";
-    }).length;
+    const unavailable = trainers.length - available;
 
     const specializations = new Set(
-        trainers.map(function (trainer) {
-            return trainer.specialization;
-        })
+        trainers.map(trainer => trainer.specialization).filter(Boolean)
     );
 
-    document.getElementById("totalTrainers").textContent =
-        trainers.length;
-
-    document.getElementById("availableTrainers").textContent =
-        available;
-
-    document.getElementById("unavailableTrainers").textContent =
-        unavailable;
-
+    document.getElementById("totalTrainers").textContent = trainers.length;
+    document.getElementById("availableTrainers").textContent = available;
+    document.getElementById("unavailableTrainers").textContent = unavailable;
     document.getElementById("specializationCount").textContent =
         specializations.size;
-
 }
-
 
 // DISPLAY TRAINERS
 
 function displayTrainers() {
-
     trainerGrid.innerHTML = "";
 
     const searchText = searchInput.value.toLowerCase();
-
     const selectedSpecialization = specializationFilter.value;
-
     const selectedAvailability = availabilityFilter.value;
 
-
     const filteredTrainers = trainers.filter(function (trainer) {
-
         const matchesSearch =
-            trainer.name.toLowerCase().includes(searchText) ||
-            trainer.email.toLowerCase().includes(searchText);
+            (trainer.name || "").toLowerCase().includes(searchText) ||
+            (trainer.email || "").toLowerCase().includes(searchText);
 
         const matchesSpecialization =
             selectedSpecialization === "all" ||
@@ -224,51 +135,40 @@ function displayTrainers() {
 
         const matchesAvailability =
             selectedAvailability === "all" ||
-            trainer.availability === selectedAvailability;
+            getAvailability(trainer) === selectedAvailability;
 
         return matchesSearch &&
             matchesSpecialization &&
             matchesAvailability;
-
     });
 
-
     filteredTrainers.forEach(function (trainer) {
-
-        const initials = trainer.name
+        const initials = (trainer.name || "T")
             .split(" ")
-            .map(function (word) {
-                return word[0];
-            })
+            .map(word => word[0])
             .join("")
             .substring(0, 2)
             .toUpperCase();
 
+        const availability = getAvailability(trainer);
 
         const availabilityClass =
-            trainer.availability === "Available"
-                ? "available"
-                : "unavailable";
-
+            availability === "Available" ? "available" : "unavailable";
 
         const card = document.createElement("div");
 
         card.className = "trainer-card";
 
         card.innerHTML = `
-
             <div class="trainer-card-top">
-
                 <div class="trainer-avatar">
                     ${escapeHTML(initials)}
                 </div>
 
                 <span class="availability ${availabilityClass}">
-                    ${escapeHTML(trainer.availability)}
+                    ${escapeHTML(availability)}
                 </span>
-
             </div>
-
 
             <h3>${escapeHTML(trainer.name)}</h3>
 
@@ -276,17 +176,15 @@ function displayTrainers() {
                 ${escapeHTML(trainer.email)}
             </p>
 
-
             <span class="specialization">
                 ${escapeHTML(trainer.specialization)}
             </span>
-
 
             <div class="trainer-details">
 
                 <div class="detail-item">
                     <p>EXPERIENCE</p>
-                    <strong>${escapeHTML(trainer.experience)} Years</strong>
+                    <strong>${escapeHTML(trainer.experienceYears)} Years</strong>
                 </div>
 
                 <div class="detail-item">
@@ -296,7 +194,7 @@ function displayTrainers() {
 
                 <div class="detail-item">
                     <p>GENDER</p>
-                    <strong>${escapeHTML(trainer.gender)}</strong>
+                    <strong>Not stored</strong>
                 </div>
 
                 <div class="detail-item">
@@ -306,14 +204,11 @@ function displayTrainers() {
 
             </div>
 
-
             <p class="trainer-description">
-                ${escapeHTML(trainer.description || "No description provided.")}
+                Additional description not stored in database.
             </p>
 
-
             <div class="trainer-actions">
-
                 <button class="edit-btn" data-id="${trainer.id}">
                     Edit Details
                 </button>
@@ -321,15 +216,11 @@ function displayTrainers() {
                 <button class="delete-btn" data-id="${trainer.id}">
                     Delete
                 </button>
-
             </div>
-
         `;
 
         trainerGrid.appendChild(card);
-
     });
-
 
     document.getElementById("emptyState").classList.toggle(
         "show",
@@ -337,316 +228,219 @@ function displayTrainers() {
     );
 
     updateStatistics();
-
 }
 
-
-// OPEN ADD TRAINER MODAL
+// OPEN ADD MODAL
 
 function openAddModal() {
-
     editingTrainerId = null;
-
     trainerForm.reset();
 
-    document.getElementById("modalTitle").textContent =
-        "Add New Trainer";
+    document.getElementById("modalTitle").textContent = "Add New Trainer";
 
-    document.getElementById("trainerAvailability").value =
-        "Available";
+    document.getElementById("trainerAvailability").value = "Available";
 
     formMessage.textContent = "";
 
     trainerModal.classList.add("show");
-
 }
-
 
 // CLOSE MODAL
 
 function hideModal() {
-
     trainerModal.classList.remove("show");
-
     trainerForm.reset();
-
     editingTrainerId = null;
-
     formMessage.textContent = "";
-
 }
-
-
-// ADD BUTTON
 
 addTrainerBtn.addEventListener("click", openAddModal);
 
-
-// CLOSE BUTTONS
-
 closeModal.addEventListener("click", hideModal);
-
 cancelModal.addEventListener("click", hideModal);
 
-
-// CLICK OUTSIDE MODAL
-
 trainerModal.addEventListener("click", function (event) {
-
     if (event.target === trainerModal) {
         hideModal();
     }
-
 });
 
+// ADD / UPDATE TRAINER
 
-// SAVE TRAINER
-
-trainerForm.addEventListener("submit", function (event) {
-
+trainerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-
     const name = document.getElementById("trainerName").value.trim();
-
     const email = document.getElementById("trainerEmail").value.trim().toLowerCase();
-
     const phone = document.getElementById("trainerPhone").value.trim();
-
     const specialization = document.getElementById("trainerSpecialization").value;
-
-    const experience = Number(document.getElementById("trainerExperience").value);
-
-    const gender = document.getElementById("trainerGender").value;
-
-    const availability = document.getElementById("trainerAvailability").value;
-
-    const description = document.getElementById("trainerDescription").value.trim();
-
-
-    // CHECK DUPLICATE EMAIL
+    const experienceYears = Number(
+        document.getElementById("trainerExperience").value
+    );
+    const availability =
+        document.getElementById("trainerAvailability").value;
 
     const emailExists = trainers.some(function (trainer) {
-
-        return trainer.email.toLowerCase() === email &&
+        return (trainer.email || "").toLowerCase() === email &&
             trainer.id !== editingTrainerId;
-
     });
 
-
     if (emailExists) {
-
         formMessage.style.color = "#ff8585";
-
-        formMessage.textContent =
-            "This email is already registered!";
-
+        formMessage.textContent = "This email is already registered!";
         return;
-
     }
 
+    if (!name || !email || !specialization || experienceYears < 0) {
+        formMessage.style.color = "#ff8585";
+        formMessage.textContent = "Please enter valid trainer details.";
+        return;
+    }
 
-    // TRAINER DETAILS
+    // MATCH JAVA BACKEND FIELDS
 
     const trainerData = {
-
-        id: editingTrainerId || Date.now(),
-
         name: name,
-
         email: email,
-
         phone: phone,
-
         specialization: specialization,
-
-        experience: experience,
-
-        gender: gender,
-
-        availability: availability,
-
-        description: description
-
+        experienceYears: experienceYears,
+        status: availability === "Available" ? "Active" : "Inactive"
     };
 
+    try {
+        if (editingTrainerId !== null) {
+            await apiRequest(
+                API_URL + "/" + editingTrainerId,
+                "PUT",
+                trainerData
+            );
 
-    if (editingTrainerId !== null) {
+            alert("Trainer updated successfully!");
+        } else {
+            await apiRequest(API_URL, "POST", trainerData);
 
-        const index = trainers.findIndex(function (trainer) {
-            return trainer.id === editingTrainerId;
-        });
+            alert("New trainer added successfully!");
+        }
 
-        trainers[index] = trainerData;
+        await loadTrainers();
+        hideModal();
 
-        alert("Trainer details updated successfully!");
+    } catch (error) {
+        console.error("Save Error:", error);
 
-    } else {
-
-        trainers.push(trainerData);
-
-        alert("New trainer added successfully!");
-
+        formMessage.style.color = "#ff8585";
+        formMessage.textContent =
+            "Unable to save trainer. Please check the details.";
     }
-
-
-    saveTrainers();
-
-    displayTrainers();
-
-    hideModal();
-
 });
 
-
-// EDIT AND DELETE TRAINERS
+// EDIT / DELETE BUTTONS
 
 trainerGrid.addEventListener("click", function (event) {
-
     const button = event.target.closest("button");
 
-    if (!button) {
-        return;
-    }
+    if (!button) return;
 
     const trainerId = Number(button.dataset.id);
 
     if (button.classList.contains("edit-btn")) {
-
         editTrainer(trainerId);
-
     }
 
     if (button.classList.contains("delete-btn")) {
-
         deleteTrainer(trainerId);
-
     }
-
 });
-
 
 // EDIT TRAINER
 
 function editTrainer(trainerId) {
+    const trainer = trainers.find(item => item.id === trainerId);
 
-    const trainer = trainers.find(function (item) {
-        return item.id === trainerId;
-    });
-
-    if (!trainer) {
-        return;
-    }
+    if (!trainer) return;
 
     editingTrainerId = trainerId;
 
     document.getElementById("modalTitle").textContent =
         "Edit Trainer Details";
 
-    document.getElementById("trainerName").value = trainer.name;
-
-    document.getElementById("trainerEmail").value = trainer.email;
-
-    document.getElementById("trainerPhone").value = trainer.phone;
+    document.getElementById("trainerName").value = trainer.name || "";
+    document.getElementById("trainerEmail").value = trainer.email || "";
+    document.getElementById("trainerPhone").value = trainer.phone || "";
 
     document.getElementById("trainerSpecialization").value =
-        trainer.specialization;
+        trainer.specialization || "";
 
     document.getElementById("trainerExperience").value =
-        trainer.experience;
+        trainer.experienceYears ?? 0;
 
-    document.getElementById("trainerGender").value = trainer.gender;
+    document.getElementById("trainerGender").value = "";
 
     document.getElementById("trainerAvailability").value =
-        trainer.availability;
+        getAvailability(trainer);
 
-    document.getElementById("trainerDescription").value =
-        trainer.description || "";
+    document.getElementById("trainerDescription").value = "";
 
     formMessage.textContent = "";
 
     trainerModal.classList.add("show");
-
 }
-
 
 // DELETE TRAINER
 
-function deleteTrainer(trainerId) {
+async function deleteTrainer(trainerId) {
+    const trainer = trainers.find(item => item.id === trainerId);
 
-    const trainer = trainers.find(function (item) {
-        return item.id === trainerId;
-    });
-
-    if (!trainer) {
-        return;
-    }
+    if (!trainer) return;
 
     const confirmDelete = confirm(
         "Are you sure you want to delete " + trainer.name + "?"
     );
 
-    if (!confirmDelete) {
-        return;
+    if (!confirmDelete) return;
+
+    try {
+        await apiRequest(API_URL + "/" + trainerId, "DELETE");
+
+        trainers = trainers.filter(item => item.id !== trainerId);
+
+        displayTrainers();
+
+        alert("Trainer deleted successfully!");
+
+    } catch (error) {
+        console.error("Delete Error:", error);
+
+        alert("Unable to delete trainer. Error: " + error.message);
     }
-
-    trainers = trainers.filter(function (item) {
-        return item.id !== trainerId;
-    });
-
-    saveTrainers();
-
-    displayTrainers();
-
-    alert("Trainer deleted successfully!");
-
 }
 
-
-// SEARCH
+// SEARCH AND FILTERS
 
 searchInput.addEventListener("input", displayTrainers);
 
-
-// SPECIALIZATION FILTER
-
 specializationFilter.addEventListener("change", displayTrainers);
 
-
-// AVAILABILITY FILTER
-
 availabilityFilter.addEventListener("change", displayTrainers);
-
 
 // MOBILE SIDEBAR
 
 const menuToggle = document.getElementById("menuToggle");
-
 const sidebar = document.getElementById("sidebar");
 
 menuToggle.addEventListener("click", function () {
-
     sidebar.classList.toggle("open");
-
 });
-
-
-// CLOSE SIDEBAR AFTER NAVIGATION
 
 document.querySelectorAll(".side-link").forEach(function (link) {
-
     link.addEventListener("click", function () {
-
         sidebar.classList.remove("open");
-
     });
-
 });
 
+// INITIAL LOAD
 
-// INITIAL DISPLAY
+loadTrainers();
 
-displayTrainers();
-
-console.log("FitLife Trainer Management Loaded Successfully!");
-
+console.log("FitLife Trainer Management Connected to Live API!");

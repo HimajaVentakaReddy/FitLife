@@ -15,12 +15,10 @@ public class Workout {
     private String name;
 
     private String description;
-
     private String category;
-
     private String difficultyLevel;
 
-    private int durationMinutes;
+    private Integer durationMinutes;
 
     private String status;
 
@@ -71,11 +69,11 @@ public class Workout {
         this.difficultyLevel = difficultyLevel;
     }
 
-    public int getDurationMinutes() {
+    public Integer getDurationMinutes() {
         return durationMinutes;
     }
 
-    public void setDurationMinutes(int durationMinutes) {
+    public void setDurationMinutes(Integer durationMinutes) {
         this.durationMinutes = durationMinutes;
     }
 

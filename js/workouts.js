@@ -1,10 +1,6 @@
 
-// ==========================================
-// FITLIFE WORKOUT MANAGEMENT SYSTEM
-// ==========================================
-
-
-// GET HTML ELEMENTS
+const API_URL = "https://fitlife-1-znar.onrender.com/api/workouts";
+const TRAINER_API_URL = "https://fitlife-1-znar.onrender.com/api/trainers";
 
 const workoutModal = document.getElementById("workoutModal");
 const workoutForm = document.getElementById("workoutForm");
@@ -17,13 +13,11 @@ const cancelModal = document.getElementById("cancelModal");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const levelFilter = document.getElementById("levelFilter");
-
 const formMessage = document.getElementById("formMessage");
 
+let workouts = [];
+let trainers = [];
 let editingWorkoutId = null;
-
-
-// CURRENT DATE
 
 document.getElementById("currentDate").textContent =
     new Date().toLocaleDateString("en-IN", {
@@ -32,117 +26,107 @@ document.getElementById("currentDate").textContent =
         year: "numeric"
     });
 
+// API REQUEST
 
-// SAMPLE WORKOUTS
+async function apiRequest(url, method = "GET", data = null) {
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
 
-const demoWorkouts = [
-
-    {
-        id: 1,
-        name: "Full Body Strength",
-        category: "Strength",
-        level: "Beginner",
-        duration: 45,
-        calories: 300,
-        trainer: "Vikram Sharma",
-        status: "Active",
-        description: "A complete beginner-friendly strength program."
-    },
-
-    {
-        id: 2,
-        name: "Power Yoga",
-        category: "Yoga",
-        level: "Intermediate",
-        duration: 60,
-        calories: 250,
-        trainer: "Sneha Reddy",
-        status: "Active",
-        description: "Improve flexibility, balance and mental focus."
-    },
-
-    {
-        id: 3,
-        name: "HIIT Cardio Blast",
-        category: "Cardio",
-        level: "Advanced",
-        duration: 30,
-        calories: 400,
-        trainer: "Arjun Kumar",
-        status: "Active",
-        description: "High intensity interval training for endurance."
-    },
-
-    {
-        id: 4,
-        name: "CrossFit Challenge",
-        category: "CrossFit",
-        level: "Advanced",
-        duration: 50,
-        calories: 500,
-        trainer: "Rahul Verma",
-        status: "Active",
-        description: "Functional exercises to improve overall fitness."
-    },
-
-    {
-        id: 5,
-        name: "Dance Fitness",
-        category: "Zumba",
-        level: "Beginner",
-        duration: 40,
-        calories: 350,
-        trainer: "Priya Nair",
-        status: "Active",
-        description: "Enjoy energetic dance workouts and stay active."
-    },
-
-    {
-        id: 6,
-        name: "Muscle Building",
-        category: "Strength",
-        level: "Intermediate",
-        duration: 55,
-        calories: 380,
-        trainer: "Vikram Sharma",
-        status: "Inactive",
-        description: "Build muscle through structured resistance training."
+    if (data) {
+        options.body = JSON.stringify(data);
     }
 
-];
+    const response = await fetch(url, options);
 
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "API Error: " + response.status);
+    }
+
+    if (response.status === 204) return null;
+
+    const text = await response.text();
+
+    if (!text) return null;
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        return text;
+    }
+}
+
+// LOAD TRAINERS
+
+async function loadTrainers() {
+    try {
+        trainers = await apiRequest(TRAINER_API_URL) || [];
+        loadTrainerOptions();
+    } catch (error) {
+        console.error("Trainer Load Error:", error);
+    }
+}
+
+// LOAD TRAINER OPTIONS
+
+function loadTrainerOptions() {
+    const trainerSelect = document.getElementById("workoutTrainer");
+
+    const previousValue = trainerSelect.value;
+
+    trainerSelect.innerHTML =
+        '<option value="">Select Trainer</option>';
+
+    trainers.forEach(function (trainer) {
+        const option = document.createElement("option");
+
+        option.value = trainer.id;
+        option.textContent = trainer.name;
+
+        trainerSelect.appendChild(option);
+    });
+
+    if (previousValue) {
+        trainerSelect.value = previousValue;
+    }
+}
 
 // LOAD WORKOUTS
 
-let workouts = JSON.parse(localStorage.getItem("fitlifeWorkouts"));
-
-if (!Array.isArray(workouts)) {
-
-    workouts = demoWorkouts;
-
-    saveWorkouts();
-
+async function loadWorkouts() {
+    try {
+        workouts = await apiRequest(API_URL) || [];
+        displayWorkouts();
+    } catch (error) {
+        console.error("Workout Load Error:", error);
+        alert("Unable to load workouts. Please refresh the page.");
+    }
 }
 
+// GET TRAINER NAME
 
-// SAVE WORKOUTS
+function getTrainerName(workout) {
+    if (workout.trainer && workout.trainer.name) {
+        return workout.trainer.name;
+    }
 
-function saveWorkouts() {
-
-    localStorage.setItem(
-        "fitlifeWorkouts",
-        JSON.stringify(workouts)
-    );
-
+    return "Not assigned";
 }
 
+// GET TRAINER ID
 
-// ESCAPE DISPLAYED TEXT
+function getTrainerId(workout) {
+    return workout.trainer ? workout.trainer.id : "";
+}
+
+// SAFE TEXT
 
 function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, function (character) {
-
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -152,16 +136,12 @@ function escapeHTML(value) {
         };
 
         return entities[character];
-
     });
-
 }
 
-
-// WORKOUT CATEGORY ICONS
+// CATEGORY ICONS
 
 function getWorkoutIcon(category) {
-
     const icons = {
         Strength: "🏋",
         Cardio: "🏃",
@@ -171,66 +151,21 @@ function getWorkoutIcon(category) {
     };
 
     return icons[category] || "💪";
-
 }
 
-
-// LOAD TRAINERS FROM MEMBER MANAGEMENT STORAGE
-
-function loadTrainerOptions() {
-
-    const trainerSelect = document.getElementById("workoutTrainer");
-
-    const previousValue = trainerSelect.value;
-
-    trainerSelect.innerHTML = '<option value="">Select Trainer</option>';
-
-    const trainers = JSON.parse(
-        localStorage.getItem("fitlifeTrainers")
-    ) || [];
-
-    if (trainers.length === 0) {
-
-        const option = document.createElement("option");
-
-        option.value = "Not assigned";
-        option.textContent = "No trainers registered yet";
-
-        trainerSelect.appendChild(option);
-
-        return;
-    }
-
-    trainers.forEach(function (trainer) {
-
-        const option = document.createElement("option");
-
-        option.value = trainer.name;
-        option.textContent = trainer.name;
-
-        trainerSelect.appendChild(option);
-
-    });
-
-    trainerSelect.value = previousValue;
-
-}
-
-
-// UPDATE STATISTICS
+// STATISTICS
 
 function updateStatistics() {
+    const strength = workouts.filter(
+        workout => workout.category === "Strength"
+    ).length;
 
-    const strength = workouts.filter(function (workout) {
-        return workout.category === "Strength";
-    }).length;
-
-    const beginners = workouts.filter(function (workout) {
-        return workout.level === "Beginner";
-    }).length;
+    const beginners = workouts.filter(
+        workout => workout.difficultyLevel === "Beginner"
+    ).length;
 
     const duration = workouts.reduce(function (total, workout) {
-        return total + Number(workout.duration);
+        return total + Number(workout.durationMinutes || 0);
     }, 0);
 
     document.getElementById("totalWorkouts").textContent =
@@ -244,28 +179,23 @@ function updateStatistics() {
 
     document.getElementById("totalDuration").textContent =
         duration;
-
 }
-
 
 // DISPLAY WORKOUTS
 
 function displayWorkouts() {
-
     workoutGrid.innerHTML = "";
 
     const searchText = searchInput.value.toLowerCase();
-
     const selectedCategory = categoryFilter.value;
-
     const selectedLevel = levelFilter.value;
 
-
     const filteredWorkouts = workouts.filter(function (workout) {
+        const trainerName = getTrainerName(workout);
 
         const matchesSearch =
-            workout.name.toLowerCase().includes(searchText) ||
-            workout.trainer.toLowerCase().includes(searchText);
+            (workout.name || "").toLowerCase().includes(searchText) ||
+            trainerName.toLowerCase().includes(searchText);
 
         const matchesCategory =
             selectedCategory === "all" ||
@@ -273,27 +203,22 @@ function displayWorkouts() {
 
         const matchesLevel =
             selectedLevel === "all" ||
-            workout.level === selectedLevel;
+            workout.difficultyLevel === selectedLevel;
 
         return matchesSearch && matchesCategory && matchesLevel;
-
     });
 
-
     filteredWorkouts.forEach(function (workout) {
+        const status = workout.status || "Active";
 
         const statusClass =
-            workout.status === "Active"
-                ? "active-status"
-                : "inactive-status";
-
+            status === "Active" ? "active-status" : "inactive-status";
 
         const card = document.createElement("div");
 
         card.className = "workout-card";
 
         card.innerHTML = `
-
             <div class="workout-card-top">
 
                 <div class="workout-icon">
@@ -301,39 +226,36 @@ function displayWorkouts() {
                 </div>
 
                 <span class="status ${statusClass}">
-                    ${escapeHTML(workout.status)}
+                    ${escapeHTML(status)}
                 </span>
 
             </div>
 
-
             <h3>${escapeHTML(workout.name)}</h3>
 
             <p class="workout-category">
-                ${escapeHTML(workout.category.toUpperCase())}
+                ${escapeHTML((workout.category || "").toUpperCase())}
             </p>
-
 
             <p class="workout-description">
-                ${escapeHTML(workout.description)}
+                ${escapeHTML(workout.description || "No description provided.")}
             </p>
-
 
             <div class="workout-details">
 
                 <div class="workout-detail">
                     <p>DURATION</p>
-                    <strong>${escapeHTML(workout.duration)} Minutes</strong>
+                    <strong>${escapeHTML(workout.durationMinutes)} Minutes</strong>
                 </div>
 
                 <div class="workout-detail">
                     <p>CALORIES</p>
-                    <strong>${escapeHTML(workout.calories)} Kcal*</strong>
+                    <strong>Not recorded</strong>
                 </div>
 
                 <div class="workout-detail">
                     <p>DIFFICULTY</p>
-                    <strong>${escapeHTML(workout.level)}</strong>
+                    <strong>${escapeHTML(workout.difficultyLevel)}</strong>
                 </div>
 
                 <div class="workout-detail">
@@ -343,12 +265,10 @@ function displayWorkouts() {
 
             </div>
 
-
             <p class="trainer-info">
                 Assigned Trainer:
-                <strong>${escapeHTML(workout.trainer)}</strong>
+                <strong>${escapeHTML(getTrainerName(workout))}</strong>
             </p>
-
 
             <div class="workout-actions">
 
@@ -361,13 +281,10 @@ function displayWorkouts() {
                 </button>
 
             </div>
-
         `;
 
         workoutGrid.appendChild(card);
-
     });
-
 
     document.getElementById("emptyState").classList.toggle(
         "show",
@@ -375,14 +292,11 @@ function displayWorkouts() {
     );
 
     updateStatistics();
-
 }
-
 
 // OPEN ADD MODAL
 
-function openAddModal() {
-
+async function openAddModal() {
     editingWorkoutId = null;
 
     workoutForm.reset();
@@ -394,300 +308,236 @@ function openAddModal() {
 
     formMessage.textContent = "";
 
-    loadTrainerOptions();
+    await loadTrainers();
 
     workoutModal.classList.add("show");
-
 }
-
 
 // CLOSE MODAL
 
 function hideModal() {
-
     workoutModal.classList.remove("show");
-
     workoutForm.reset();
 
     editingWorkoutId = null;
-
     formMessage.textContent = "";
-
 }
-
 
 // BUTTON EVENTS
 
 addWorkoutBtn.addEventListener("click", openAddModal);
 
 closeModal.addEventListener("click", hideModal);
-
 cancelModal.addEventListener("click", hideModal);
 
-
 workoutModal.addEventListener("click", function (event) {
-
     if (event.target === workoutModal) {
         hideModal();
     }
-
 });
 
+// ADD / UPDATE WORKOUT
 
-// SAVE WORKOUT
-
-workoutForm.addEventListener("submit", function (event) {
-
+workoutForm.addEventListener("submit", async function (event) {
     event.preventDefault();
-
 
     const name = document.getElementById("workoutName").value.trim();
 
     const category = document.getElementById("workoutCategory").value;
 
-    const level = document.getElementById("workoutLevel").value;
+    const difficultyLevel = document.getElementById("workoutLevel").value;
 
-    const duration = Number(document.getElementById("workoutDuration").value);
+    const durationMinutes = Number(
+        document.getElementById("workoutDuration").value
+    );
 
-    const calories = Number(document.getElementById("workoutCalories").value);
-
-    const trainer = document.getElementById("workoutTrainer").value;
+    const trainerId = Number(
+        document.getElementById("workoutTrainer").value
+    );
 
     const status = document.getElementById("workoutStatus").value;
 
-    const description = document.getElementById("workoutDescription").value.trim();
-
-
-    // CHECK DUPLICATE WORKOUT NAME
+    const description =
+        document.getElementById("workoutDescription").value.trim();
 
     const duplicate = workouts.some(function (workout) {
-
-        return workout.name.toLowerCase() === name.toLowerCase() &&
+        return (workout.name || "").toLowerCase() === name.toLowerCase() &&
             workout.id !== editingWorkoutId;
-
     });
 
-
     if (duplicate) {
-
         formMessage.style.color = "#ff8585";
-
-        formMessage.textContent =
-            "A workout with this name already exists!";
-
+        formMessage.textContent = "A workout with this name already exists!";
         return;
-
     }
 
-
-    if (trainer === "Not assigned" || !trainer) {
-
+    if (!name || !durationMinutes || durationMinutes <= 0) {
         formMessage.style.color = "#ff8585";
-
-        formMessage.textContent =
-            "Please register a trainer before adding workouts.";
-
+        formMessage.textContent = "Please enter a valid name and duration.";
         return;
-
     }
 
+    if (!trainerId) {
+        formMessage.style.color = "#ff8585";
+        formMessage.textContent = "Please select a trainer.";
+        return;
+    }
 
     const workoutData = {
-
-        id: editingWorkoutId || Date.now(),
-
         name: name,
-
         category: category,
-
-        level: level,
-
-        duration: duration,
-
-        calories: calories,
-
-        trainer: trainer,
-
+        difficultyLevel: difficultyLevel,
+        durationMinutes: durationMinutes,
+        description: description,
         status: status,
-
-        description: description
-
+        trainer: {
+            id: trainerId
+        }
     };
 
+    try {
+        if (editingWorkoutId !== null) {
+            await apiRequest(
+                API_URL + "/" + editingWorkoutId,
+                "PUT",
+                workoutData
+            );
 
-    if (editingWorkoutId !== null) {
+            alert("Workout updated successfully!");
+        } else {
+            await apiRequest(API_URL, "POST", workoutData);
 
-        const index = workouts.findIndex(function (workout) {
-            return workout.id === editingWorkoutId;
-        });
-
-        if (index === -1) {
-            return;
+            alert("New workout added successfully!");
         }
 
-        workouts[index] = workoutData;
+        await loadWorkouts();
+        hideModal();
 
-        alert("Workout updated successfully!");
+    } catch (error) {
+        console.error("Save Error:", error);
 
-    } else {
-
-        workouts.push(workoutData);
-
-        alert("New workout added successfully!");
-
+        formMessage.style.color = "#ff8585";
+        formMessage.textContent =
+            "Unable to save workout. Please check the details.";
     }
-
-
-    saveWorkouts();
-
-    displayWorkouts();
-
-    hideModal();
-
 });
 
-
-// EDIT AND DELETE BUTTONS
+// EDIT / DELETE BUTTONS
 
 workoutGrid.addEventListener("click", function (event) {
-
     const button = event.target.closest("button");
 
-    if (!button) {
-        return;
-    }
+    if (!button) return;
 
     const workoutId = Number(button.dataset.id);
 
     if (button.classList.contains("edit-btn")) {
-
         editWorkout(workoutId);
-
     }
 
     if (button.classList.contains("delete-btn")) {
-
         deleteWorkout(workoutId);
-
     }
-
 });
-
 
 // EDIT WORKOUT
 
-function editWorkout(workoutId) {
+async function editWorkout(workoutId) {
+    const workout = workouts.find(item => item.id === workoutId);
 
-    const workout = workouts.find(function (item) {
-        return item.id === workoutId;
-    });
-
-    if (!workout) {
-        return;
-    }
+    if (!workout) return;
 
     editingWorkoutId = workoutId;
 
-    loadTrainerOptions();
+    await loadTrainers();
 
     document.getElementById("modalTitle").textContent =
         "Edit Workout";
 
-    document.getElementById("workoutName").value = workout.name;
+    document.getElementById("workoutName").value = workout.name || "";
 
-    document.getElementById("workoutCategory").value = workout.category;
+    document.getElementById("workoutCategory").value =
+        workout.category || "";
 
-    document.getElementById("workoutLevel").value = workout.level;
+    document.getElementById("workoutLevel").value =
+        workout.difficultyLevel || "";
 
-    document.getElementById("workoutDuration").value = workout.duration;
+    document.getElementById("workoutDuration").value =
+        workout.durationMinutes || "";
 
-    document.getElementById("workoutCalories").value = workout.calories;
+    document.getElementById("workoutCalories").value = "";
 
-    document.getElementById("workoutTrainer").value = workout.trainer;
+    document.getElementById("workoutTrainer").value =
+        getTrainerId(workout);
 
-    document.getElementById("workoutStatus").value = workout.status;
+    document.getElementById("workoutStatus").value =
+        workout.status || "Active";
 
     document.getElementById("workoutDescription").value =
-        workout.description;
+        workout.description || "";
 
     formMessage.textContent = "";
 
     workoutModal.classList.add("show");
-
 }
-
 
 // DELETE WORKOUT
 
-function deleteWorkout(workoutId) {
+async function deleteWorkout(workoutId) {
+    const workout = workouts.find(item => item.id === workoutId);
 
-    const workout = workouts.find(function (item) {
-        return item.id === workoutId;
-    });
-
-    if (!workout) {
-        return;
-    }
+    if (!workout) return;
 
     const confirmDelete = confirm(
         "Are you sure you want to delete " + workout.name + "?"
     );
 
-    if (!confirmDelete) {
-        return;
+    if (!confirmDelete) return;
+
+    try {
+        await apiRequest(API_URL + "/" + workoutId, "DELETE");
+
+        workouts = workouts.filter(item => item.id !== workoutId);
+
+        displayWorkouts();
+
+        alert("Workout deleted successfully!");
+
+    } catch (error) {
+        console.error("Delete Error:", error);
+
+        alert("Unable to delete workout. Error: " + error.message);
     }
-
-    workouts = workouts.filter(function (item) {
-        return item.id !== workoutId;
-    });
-
-    saveWorkouts();
-
-    displayWorkouts();
-
-    alert("Workout deleted successfully!");
-
 }
 
-
-// SEARCH AND FILTER EVENTS
+// SEARCH AND FILTERS
 
 searchInput.addEventListener("input", displayWorkouts);
-
 categoryFilter.addEventListener("change", displayWorkouts);
-
 levelFilter.addEventListener("change", displayWorkouts);
-
 
 // MOBILE SIDEBAR
 
 const menuToggle = document.getElementById("menuToggle");
-
 const sidebar = document.getElementById("sidebar");
 
 menuToggle.addEventListener("click", function () {
-
     sidebar.classList.toggle("open");
-
 });
-
 
 document.querySelectorAll(".side-link").forEach(function (link) {
-
     link.addEventListener("click", function () {
-
         sidebar.classList.remove("open");
-
     });
-
 });
 
+// INITIAL LOAD
 
-// INITIALIZE PAGE
+async function initializeWorkouts() {
+    await loadTrainers();
+    await loadWorkouts();
+}
 
-loadTrainerOptions();
+initializeWorkouts();
 
-displayWorkouts();
-
-console.log("FitLife Workout Management Loaded Successfully!");
-
+console.log("FitLife Workout Management Connected to Live API!");
