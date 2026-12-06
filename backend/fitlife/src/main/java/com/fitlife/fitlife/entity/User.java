@@ -20,7 +20,17 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column
+    private String role = "MEMBER";
+
     public User() {
+    }
+
+    @PrePersist
+    public void setDefaultRole() {
+        if (role == null || role.isBlank()) {
+            role = "MEMBER";
+        }
     }
 
     public Long getId() {
@@ -53,5 +63,13 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

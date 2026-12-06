@@ -1,8 +1,8 @@
 
-// ==============================
-// FITLIFE LOGIN AND REGISTER
-// JAVA SPRING BOOT BACKEND
-// ==============================
+ // ======================================
+ // FITLIFE LOGIN AND REGISTER
+ // SPRING BOOT BACKEND
+ // ======================================
 
 const API_URL = "https://fitlife-1-znar.onrender.com/api/auth";
 
@@ -111,19 +111,25 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error(data.message || "Invalid email or password.");
         }
 
+        // SAVE USER DETAILS AND ROLE
+
+        const user = {
+            id: data.id,
+            name: data.name,
+            email: data.email,
+            role: (data.role || "MEMBER").toUpperCase()
+        };
+
+        localStorage.setItem("fitlifeUser", JSON.stringify(user));
+
         message.style.color = "#b5f532";
         message.textContent = "Login successful! Welcome to FitLife.";
 
-        // Store basic user details, not the password.
-        localStorage.setItem("fitlifeUser", JSON.stringify({
-            id: data.id,
-            name: data.name,
-            email: data.email
-        }));
+        // REDIRECT TO EXISTING DASHBOARD
 
         setTimeout(function () {
-            window.location.href = "index.html";
-        }, 1200);
+            window.location.href = "admin-dashboard.html";
+        }, 800);
 
     } catch (error) {
 
@@ -180,7 +186,8 @@ registerForm.addEventListener("submit", async function (event) {
             body: JSON.stringify({
                 name: name,
                 email: email,
-                password: password
+                password: password,
+                role: "MEMBER"
             })
         });
 
@@ -218,7 +225,9 @@ document.getElementById("forgotPassword")
 
         event.preventDefault();
 
-        alert("Password recovery is not available yet. Please contact the administrator.");
+        alert(
+            "Password recovery is not available yet. Please contact the administrator."
+        );
 
     });
 

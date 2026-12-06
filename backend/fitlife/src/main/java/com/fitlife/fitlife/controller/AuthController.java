@@ -23,21 +23,25 @@ public class AuthController {
     // REGISTER
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> data) {
+
         try {
             User user = authService.register(
                     data.get("name"),
                     data.get("email"),
-                    data.get("password")
+                    data.get("password"),
+                    data.get("role")
             );
 
             return ResponseEntity.ok(Map.of(
                     "message", "Registration successful!",
                     "id", user.getId(),
                     "name", user.getName(),
-                    "email", user.getEmail()
+                    "email", user.getEmail(),
+                    "role", user.getRole()
             ));
 
         } catch (IllegalArgumentException error) {
+
             return ResponseEntity.badRequest().body(
                     Map.of("message", error.getMessage())
             );
@@ -47,6 +51,7 @@ public class AuthController {
     // LOGIN
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> data) {
+
         try {
             User user = authService.login(
                     data.get("email"),
@@ -57,10 +62,12 @@ public class AuthController {
                     "message", "Login successful!",
                     "id", user.getId(),
                     "name", user.getName(),
-                    "email", user.getEmail()
+                    "email", user.getEmail(),
+                    "role", user.getRole()
             ));
 
         } catch (IllegalArgumentException error) {
+
             return ResponseEntity.status(401).body(
                     Map.of("message", error.getMessage())
             );
