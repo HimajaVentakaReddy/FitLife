@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,22 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitLife | Payment Management</title>
     <link rel="stylesheet" href="css/payments.css">
-</head>
+<script src="js/admin-guard.js"></script></head>
 <body>
 
 <div class="sidebar">
     <div class="logo">FIT<span>LIFE</span></div>
     <p class="menu-title">MAIN MENU</p>
-    <a href="admin-dashboard.html">▦ Dashboard</a>
-    <a href="members.html">♙ Members</a>
-    <a href="trainers.html">♟ Trainers</a>
-    <a href="workouts.html">▣ Workouts</a>
-    <a href="appointments.html">▤ Appointments</a>
-    <a href="attendance.html">◷ Attendance</a>
-    <a href="memberships.html">◇ Memberships</a>
-    <a class="active" href="payments.html">₹ Payments</a>
+    <a href="admin-dashboard.html">â–¦ Dashboard</a>
+    <a href="members.html">â™™ Members</a>
+    <a href="trainers.html">â™Ÿ Trainers</a>
+    <a href="workouts.html">â–£ Workouts</a>
+    <a href="appointments.html">â–¤ Appointments</a>
+    <a href="attendance.html">â—· Attendance</a>
+    <a href="memberships.html">â—‡ Memberships</a>
+    <a class="active" href="payments.html">â‚¹ Payments</a>
     <div class="sidebar-bottom">
-        <a href="auth.html">↪ Logout</a>
+        <a href="auth.html">â†ª Logout</a>
     </div>
 </div>
 
@@ -33,13 +33,13 @@
             <h1>Payment Management</h1>
             <p class="subtitle">Track transactions and membership payments.</p>
         </div>
-        <button class="primary-btn" id="addPaymentBtn">＋ Record Payment</button>
+        <button class="primary-btn" id="addPaymentBtn">ï¼‹ Record Payment</button>
     </header>
 
     <section class="stats-grid">
         <div class="stat-card">
             <p>Total Revenue</p>
-            <h2 id="revenueCount">₹0</h2>
+            <h2 id="revenueCount">â‚¹0</h2>
             <span>Successful payments</span>
         </div>
         <div class="stat-card">
@@ -117,7 +117,7 @@
                 <p class="eyebrow">FITLIFE / TRANSACTION</p>
                 <h2 id="modalTitle">Record Payment</h2>
             </div>
-            <button class="close-btn" id="closeModalBtn">×</button>
+            <button class="close-btn" id="closeModalBtn">Ã—</button>
         </div>
 
         <form id="paymentForm">
@@ -134,7 +134,7 @@
                 <option value="Yearly">Yearly</option>
             </select>
 
-            <label for="paymentAmount">Amount (₹)</label>
+            <label for="paymentAmount">Amount (â‚¹)</label>
             <input type="number" id="paymentAmount" min="1" placeholder="Enter payment amount" required>
 
             <label for="paymentMethod">Payment Method</label>
@@ -171,3 +171,4 @@
 <script src="js/payments.js"></script>
 </body>
 </html>
+
