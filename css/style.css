@@ -857,4 +857,17 @@ a {
         font-size: 29px;
     }
 
+/* MEMBER READ-ONLY MODE */
+.member-mode .add-btn,
+.member-mode .edit-btn,
+.member-mode .delete-btn,
+.member-mode .btn-add,
+.member-mode .btn-edit,
+.member-mode .btn-delete,
+.member-mode .add-button,
+.member-mode .edit-button,
+.member-mode .delete-button {
+    display: none !important;
+}
+
 }
