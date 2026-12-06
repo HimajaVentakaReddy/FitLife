@@ -1,11 +1,11 @@
 
 (() => {
-    let user = null;
+    let user;
 
     try {
         user = JSON.parse(localStorage.getItem("fitlifeUser") || "null");
-    } catch (error) {
-        localStorage.removeItem("fitlifeUser");
+    } catch (e) {
+        user = null;
     }
 
     if (!user) {
@@ -14,28 +14,30 @@
     }
 
     const role = String(user.role || "MEMBER").trim().toUpperCase();
-    const page = window.location.pathname.split("/").pop().toLowerCase();
 
-    // Pages normal members are allowed to access
-    const memberPages = [
+    const page = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    // Admin can access everything
+    if (role === "ADMIN") {
+        return;
+    }
+
+    // Normal members can access these pages
+    const memberAllowed = [
         "member-dashboard.html",
         "trainers.html",
         "workouts.html",
         "payments.html"
     ];
 
-    // Admin can access every page
-    if (role === "ADMIN") {
-        return;
-    }
-
-    // Allow logged-in members to view these pages
-    if (memberPages.includes(page)) {
+    if (memberAllowed.includes(page)) {
         document.documentElement.classList.add("member-mode");
         return;
     }
 
-    // Block members from admin-only pages
-    alert("Admin access required!");
+    alert("This page is available only to administrators.");
     window.location.replace("member-dashboard.html");
 })();
