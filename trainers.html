@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitLife | Trainer Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/trainers.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="logo">
+                FIT<span>LIFE</span>.
+            </a>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="side-nav">
+
+                <a href="admin-dashboard.html" class="side-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="members.html" class="side-link">
+                    <span>♟</span> Members
+                </a>
+
+                <a href="trainers.html" class="side-link active">
+                    <span>♜</span> Trainers
+                </a>
+
+                <a href="workouts.html" class="side-link">
+                    <span>◆</span> Workouts
+                </a>
+
+                <a href="appointments.html" class="side-link">
+                    <span>▣</span> Appointments
+                </a>
+
+                <a href="attendance.html" class="side-link">
+                    <span>◷</span> Attendance
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="memberships.html" class="side-link">
+                    <span>✦</span> Memberships
+                </a>
+
+                <a href="payments.html" class="side-link">
+                    <span>₹</span> Payments
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <h4>Administrator</h4>
+                        <p>System Admin</p>
+                    </div>
+                </div>
+
+                <a href="auth.html" class="logout-link">
+                    ↪ Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="menuToggle" class="menu-toggle">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="welcome-text">TRAINER MANAGEMENT</p>
+                        <h1>Our Trainers</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+                    <span id="currentDate" class="current-date"></span>
+                    <div class="top-avatar">A</div>
+                </div>
+
+            </header>
+
+
+            <section class="page-content">
+
+
+                <!-- PAGE HEADING -->
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Trainer Directory</h2>
+
+                        <p>
+                            Manage your fitness professionals and
+                            their specializations.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="addTrainerBtn">
+                        + Add New Trainer
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="trainer-stats">
+
+                    <div class="stat-card">
+                        <p>Total Trainers</p>
+                        <h2 id="totalTrainers">0</h2>
+                        <span>Registered trainers</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Available Trainers</p>
+                        <h2 id="availableTrainers">0</h2>
+                        <span>Ready for assignments</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Unavailable Trainers</p>
+                        <h2 id="unavailableTrainers">0</h2>
+                        <span>Currently unavailable</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Specializations</p>
+                        <h2 id="specializationCount">0</h2>
+                        <span>Fitness categories</span>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="filter-panel">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search trainers by name or email..."
+                        >
+
+                    </div>
+
+                    <select id="specializationFilter">
+
+                        <option value="all">All Specializations</option>
+                        <option value="Strength Training">Strength Training</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="CrossFit">CrossFit</option>
+                        <option value="Zumba">Zumba</option>
+                        <option value="Nutrition">Nutrition</option>
+
+                    </select>
+
+                    <select id="availabilityFilter">
+
+                        <option value="all">All Availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TRAINER CARDS -->
+
+                <div class="trainer-grid" id="trainerGrid">
+
+                    <!-- JavaScript displays trainer cards here -->
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state" id="emptyState">
+
+                    <div>♜</div>
+
+                    <h3>No trainers found</h3>
+
+                    <p>
+                        Try changing your filters or add a new trainer.
+                    </p>
+
+                </div>
+
+
+                <footer class="page-footer">
+                    © 2026 FitLife. All Rights Reserved.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT TRAINER MODAL -->
+
+    <div class="modal-overlay" id="trainerModal">
+
+        <div class="trainer-modal">
+
+            <div class="modal-heading">
+
+                <div>
+                    <p class="section-label">FITLIFE MANAGEMENT</p>
+                    <h2 id="modalTitle">Add New Trainer</h2>
+                </div>
+
+                <button id="closeModal" class="close-button">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="trainerForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="trainerName">Full Name *</label>
+
+                        <input
+                            type="text"
+                            id="trainerName"
+                            placeholder="Enter trainer name"
+                            minlength="3"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerEmail">Email Address *</label>
+
+                        <input
+                            type="email"
+                            id="trainerEmail"
+                            placeholder="Enter email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerPhone">Phone Number *</label>
+
+                        <input
+                            type="tel"
+                            id="trainerPhone"
+                            placeholder="10 digit phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerSpecialization">
+                            Specialization *
+                        </label>
+
+                        <select id="trainerSpecialization" required>
+
+                            <option value="">Select Specialization</option>
+                            <option value="Strength Training">Strength Training</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="CrossFit">CrossFit</option>
+                            <option value="Zumba">Zumba</option>
+                            <option value="Nutrition">Nutrition</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerExperience">
+                            Experience (Years) *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="trainerExperience"
+                            placeholder="Example: 3"
+                            min="0"
+                            max="50"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerGender">Gender *</label>
+
+                        <select id="trainerGender" required>
+
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trainerAvailability">
+                            Availability *
+                        </label>
+
+                        <select id="trainerAvailability" required>
+
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="trainerDescription">
+                            About Trainer
+                        </label>
+
+                        <textarea
+                            id="trainerDescription"
+                            rows="3"
+                            maxlength="250"
+                            placeholder="Enter trainer experience and achievements..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <p id="formMessage" class="form-message"
+                    aria-live="polite"></p>
+
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                        id="cancelModal"
+                        class="cancel-button">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Save Trainer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/trainers.js"></script>
+
+</body>
+
+</html>

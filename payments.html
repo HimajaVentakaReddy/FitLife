@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Payment Management</title>
+    <link rel="stylesheet" href="css/payments.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">FIT<span>LIFE</span></div>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="admin-dashboard.html">▦ Dashboard</a>
+    <a href="members.html">♙ Members</a>
+    <a href="trainers.html">♟ Trainers</a>
+    <a href="workouts.html">▣ Workouts</a>
+    <a href="appointments.html">▤ Appointments</a>
+    <a href="attendance.html">◷ Attendance</a>
+    <a href="memberships.html">◇ Memberships</a>
+    <a class="active" href="payments.html">₹ Payments</a>
+    <div class="sidebar-bottom">
+        <a href="auth.html">↪ Logout</a>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">FITLIFE ADMIN / FINANCE</p>
+            <h1>Payment Management</h1>
+            <p class="subtitle">Track transactions and membership payments.</p>
+        </div>
+        <button class="primary-btn" id="addPaymentBtn">＋ Record Payment</button>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2 id="revenueCount">₹0</h2>
+            <span>Successful payments</span>
+        </div>
+        <div class="stat-card">
+            <p>Total Transactions</p>
+            <h2 id="totalCount">0</h2>
+            <span>All payment records</span>
+        </div>
+        <div class="stat-card">
+            <p>Pending Payments</p>
+            <h2 id="pendingCount">0</h2>
+            <span>Awaiting payment</span>
+        </div>
+        <div class="stat-card">
+            <p>Failed Payments</p>
+            <h2 id="failedCount">0</h2>
+            <span>Unsuccessful payments</span>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Transaction History</h2>
+                <p>View and manage all member payments.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search member or transaction ID...">
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+            </select>
+            <select id="methodFilter">
+                <option value="All">All Methods</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TRANSACTION ID</th>
+                        <th>MEMBER</th>
+                        <th>PLAN</th>
+                        <th>AMOUNT</th>
+                        <th>METHOD</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTable">
+                    <tr>
+                        <td colspan="8" class="empty-row">Loading payments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">FITLIFE / TRANSACTION</p>
+                <h2 id="modalTitle">Record Payment</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="paymentForm">
+            <input type="hidden" id="paymentId">
+
+            <label for="memberName">Member Name</label>
+            <select id="memberName" required></select>
+
+            <label for="membershipPlan">Membership Plan</label>
+            <select id="membershipPlan" required>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Half-Yearly">Half-Yearly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+
+            <label for="paymentAmount">Amount (₹)</label>
+            <input type="number" id="paymentAmount" min="1" placeholder="Enter payment amount" required>
+
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+
+            <label for="paymentDate">Payment Date</label>
+            <input type="date" id="paymentDate" required>
+
+            <label for="paymentStatus">Payment Status</label>
+            <select id="paymentStatus" required>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+            </select>
+
+            <div class="transaction-preview">
+                <span>Transaction ID</span>
+                <strong id="transactionPreview">Generated on save</strong>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Payment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/payments.js"></script>
+</body>
+</html>

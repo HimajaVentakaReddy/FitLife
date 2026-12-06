@@ -1,0 +1,384 @@
+
+/* FITLIFE AUTHENTICATION PAGE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #b5f532;
+    --dark: #101210;
+    --card: #191d19;
+    --text: #a5aaa4;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+
+/* HEADER */
+
+.auth-header {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292e29;
+}
+
+.logo {
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.back-home {
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    color: var(--green);
+}
+
+
+/* MAIN LAYOUT */
+
+.auth-container {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* IMAGE SECTION */
+
+.auth-image {
+    position: relative;
+    background:
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200')
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 10%;
+    min-height: 700px;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 11, 8, 0.92),
+        rgba(8, 11, 8, 0.60)
+    );
+}
+
+.image-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
+.section-tag {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.image-content h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(48px, 5vw, 75px);
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.image-content h1 span {
+    color: var(--green);
+}
+
+.image-content > p:not(.section-tag) {
+    color: #c3c9c1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.image-stat {
+    margin-top: 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-stat strong {
+    color: var(--green);
+    font-size: 38px;
+}
+
+.image-stat span {
+    color: #c3c9c1;
+    font-size: 12px;
+}
+
+
+/* FORM SECTION */
+
+.auth-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 30px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-heading {
+    margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.auth-heading > p:last-child {
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* LOGIN AND REGISTER TABS */
+
+.form-tabs {
+    display: flex;
+    border-bottom: 1px solid #333a33;
+    margin-bottom: 28px;
+}
+
+.tab {
+    width: 50%;
+    padding: 15px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #929990;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+}
+
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    background: #1a1f1a;
+    border: 1px solid #343a34;
+    color: white;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--green);
+}
+
+.form-group input::placeholder {
+    color: #777e76;
+}
+
+.form-group select option {
+    background: #191d19;
+}
+
+
+/* PASSWORD FIELD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--green);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* FORM OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+}
+
+.remember input {
+    accent-color: var(--green);
+}
+
+.form-options a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+
+/* SUBMIT BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: var(--green);
+    color: #101210;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+
+/* MESSAGES */
+
+.form-message {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.auth-footer {
+    border-top: 1px solid #303630;
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.auth-footer p {
+    color: #858c84;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-image {
+        min-height: 330px;
+        padding: 50px 8%;
+    }
+
+    .image-content h1 {
+        font-size: 48px;
+    }
+
+    .image-stat {
+        margin-top: 20px;
+    }
+
+    .auth-form-section {
+        padding: 60px 25px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .auth-header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .back-home {
+        font-size: 11px;
+    }
+
+    .auth-heading h2 {
+        font-size: 35px;
+    }
+
+    .form-options {
+        font-size: 10px;
+    }
+
+}

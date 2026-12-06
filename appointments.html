@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Appointments</title>
+    <link rel="stylesheet" href="css/appointments.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">FIT<span>LIFE</span></div>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="admin-dashboard.html">▦ Dashboard</a>
+    <a href="members.html">♙ Members</a>
+    <a href="trainers.html">♟ Trainers</a>
+    <a href="workouts.html">▣ Workouts</a>
+    <a class="active" href="appointments.html">▤ Appointments</a>
+    <a href="attendance.html">◷ Attendance</a>
+    <a href="memberships.html">◇ Memberships</a>
+    <a href="payments.html">₹ Payments</a>
+    <div class="sidebar-bottom">
+        <a href="auth.html">↪ Logout</a>
+    </div>
+</div>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">FITLIFE ADMIN / MANAGEMENT</p>
+            <h1>Appointment Management</h1>
+            <p class="subtitle">Schedule and manage fitness sessions.</p>
+        </div>
+        <button class="primary-btn" id="addAppointmentBtn">＋ New Appointment</button>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Total Appointments</p>
+            <h2 id="totalCount">0</h2>
+            <span>All bookings</span>
+        </div>
+        <div class="stat-card">
+            <p>Scheduled</p>
+            <h2 id="scheduledCount">0</h2>
+            <span>Upcoming sessions</span>
+        </div>
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2 id="completedCount">0</h2>
+            <span>Finished sessions</span>
+        </div>
+        <div class="stat-card">
+            <p>Cancelled</p>
+            <h2 id="cancelledCount">0</h2>
+            <span>Cancelled bookings</span>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>All Appointments</h2>
+                <p>View and manage member fitness sessions.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search member, trainer or workout...">
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEMBER</th>
+                        <th>TRAINER</th>
+                        <th>WORKOUT</th>
+                        <th>DATE & TIME</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTable">
+                    <tr><td colspan="6" class="empty-row">Loading appointments...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div class="modal" id="appointmentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">FITLIFE / BOOKING</p>
+                <h2 id="modalTitle">New Appointment</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="appointmentForm">
+            <input type="hidden" id="appointmentId">
+
+            <label for="memberName">Member Name</label>
+            <select id="memberName" required></select>
+
+            <label for="trainerName">Trainer</label>
+            <select id="trainerName" required></select>
+
+            <label for="workoutName">Workout Program</label>
+            <select id="workoutName" required></select>
+
+            <div class="form-row">
+                <div>
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div>
+                    <label for="appointmentTime">Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+            </div>
+
+            <label for="appointmentStatus">Status</label>
+            <select id="appointmentStatus">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Appointment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/appointments.js"></script>
+</body>
+</html>

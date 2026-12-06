@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Attendance Management</title>
+    <link rel="stylesheet" href="css/attendance.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">FIT<span>LIFE</span></div>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="admin-dashboard.html">▦ Dashboard</a>
+    <a href="members.html">♙ Members</a>
+    <a href="trainers.html">♟ Trainers</a>
+    <a href="workouts.html">▣ Workouts</a>
+    <a href="appointments.html">▤ Appointments</a>
+    <a class="active" href="attendance.html">◷ Attendance</a>
+    <a href="memberships.html">◇ Memberships</a>
+    <a href="payments.html">₹ Payments</a>
+    <div class="sidebar-bottom">
+        <a href="auth.html">↪ Logout</a>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">FITLIFE ADMIN / MANAGEMENT</p>
+            <h1>Attendance Management</h1>
+            <p class="subtitle">Track member visits and daily gym attendance.</p>
+        </div>
+        <button class="primary-btn" id="addAttendanceBtn">＋ Mark Attendance</button>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Total Records</p>
+            <h2 id="totalCount">0</h2>
+            <span>Attendance entries</span>
+        </div>
+        <div class="stat-card">
+            <p>Present</p>
+            <h2 id="presentCount">0</h2>
+            <span>Members checked in</span>
+        </div>
+        <div class="stat-card">
+            <p>Absent</p>
+            <h2 id="absentCount">0</h2>
+            <span>Members absent</span>
+        </div>
+        <div class="stat-card">
+            <p>Late</p>
+            <h2 id="lateCount">0</h2>
+            <span>Late arrivals</span>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Attendance Records</h2>
+                <p>View and manage member attendance.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search member name...">
+            <input type="date" id="dateFilter">
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEMBER</th>
+                        <th>DATE</th>
+                        <th>CHECK-IN</th>
+                        <th>CHECK-OUT</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                    <tr>
+                        <td colspan="6" class="empty-row">No attendance records yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal" id="attendanceModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">FITLIFE / ATTENDANCE</p>
+                <h2 id="modalTitle">Mark Attendance</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="attendanceForm">
+            <input type="hidden" id="attendanceId">
+
+            <label for="memberName">Member Name</label>
+            <select id="memberName" required></select>
+
+            <label for="attendanceDate">Date</label>
+            <input type="date" id="attendanceDate" required>
+
+            <div class="form-row">
+                <div>
+                    <label for="checkIn">Check-in Time</label>
+                    <input type="time" id="checkIn">
+                </div>
+                <div>
+                    <label for="checkOut">Check-out Time</label>
+                    <input type="time" id="checkOut">
+                </div>
+            </div>
+
+            <label for="attendanceStatus">Attendance Status</label>
+            <select id="attendanceStatus" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+            </select>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Attendance</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/attendance.js"></script>
+</body>
+</html>
