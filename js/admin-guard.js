@@ -1,10 +1,12 @@
 
 (() => {
-    let user;
+    "use strict";
+
+    let user = null;
 
     try {
         user = JSON.parse(localStorage.getItem("fitlifeUser") || "null");
-    } catch (e) {
+    } catch (error) {
         user = null;
     }
 
@@ -15,29 +17,37 @@
 
     const role = String(user.role || "MEMBER").trim().toUpperCase();
 
-    const page = window.location.pathname
-        .split("/")
-        .pop()
-        .toLowerCase();
+    const path = window.location.pathname.toLowerCase();
 
-    // Admin can access everything
+    // Admin has full access
     if (role === "ADMIN") {
         return;
     }
 
-    // Normal members can access these pages
-    const memberAllowed = [
-        "member-dashboard.html",
-        "trainers.html",
-        "workouts.html",
-        "payments.html"
+    // Pages available to normal members
+    const allowedMemberPages = [
+        "member-dashboard",
+        "trainers",
+        "workouts",
+        "payments"
     ];
 
-    if (memberAllowed.includes(page)) {
+    const currentPage = path
+        .split("/")
+        .filter(Boolean)
+        .pop()
+        ?.replace(/\.html$/, "") || "member-dashboard";
+
+    // Allow members on their dashboard and these three pages
+    if (
+        role === "MEMBER" &&
+        allowedMemberPages.includes(currentPage)
+    ) {
         document.documentElement.classList.add("member-mode");
         return;
     }
 
-    alert("This page is available only to administrators.");
+    // Block other pages
+    alert("Admin access required!");
     window.location.replace("member-dashboard.html");
 })();
