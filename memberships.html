@@ -1,65 +1,85 @@
 ﻿
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitLife | Membership Management</title>
+
     <link rel="stylesheet" href="css/memberships.css">
-<script src="js/admin-guard.js"></script></head>
+    <script src="js/admin-guard.js"></script>
+</head>
+
 <body>
 
 <div class="sidebar">
+
     <div class="logo">FIT<span>LIFE</span></div>
+
     <p class="menu-title">MAIN MENU</p>
-    <a href="admin-dashboard.html">â–¦ Dashboard</a>
-    <a href="members.html">â™™ Members</a>
-    <a href="trainers.html">â™Ÿ Trainers</a>
-    <a href="workouts.html">â–£ Workouts</a>
-    <a href="appointments.html">â–¤ Appointments</a>
-    <a href="attendance.html">â—· Attendance</a>
-    <a class="active" href="memberships.html">â—‡ Memberships</a>
-    <a href="payments.html">â‚¹ Payments</a>
+
+    <a href="admin-dashboard.html">&#9632; Dashboard</a>
+    <a href="members.html">&#128101; Members</a>
+    <a href="trainers.html">&#127947; Trainers</a>
+    <a href="workouts.html">&#127939; Workouts</a>
+    <a href="appointments.html">&#128197; Appointments</a>
+    <a href="attendance.html">&#10003; Attendance</a>
+    <a class="active" href="memberships.html">&#9733; Memberships</a>
+    <a href="payments.html">&#8377; Payments</a>
+
     <div class="sidebar-bottom">
-        <a href="auth.html">â†ª Logout</a>
+        <a href="auth.html">&#10162; Logout</a>
     </div>
+
 </div>
 
 <main class="main-content">
 
     <header class="topbar">
+
         <div>
             <p class="eyebrow">FITLIFE ADMIN / MANAGEMENT</p>
             <h1>Membership Management</h1>
             <p class="subtitle">Manage plans, subscriptions and renewals.</p>
         </div>
-        <button class="primary-btn" id="addMembershipBtn">ï¼‹ Add Membership</button>
+
+        <button class="primary-btn" id="addMembershipBtn">
+            + Add Membership
+        </button>
+
     </header>
 
     <section class="stats-grid">
+
         <div class="stat-card">
             <p>Total Memberships</p>
             <h2 id="totalCount">0</h2>
             <span>All subscriptions</span>
         </div>
+
         <div class="stat-card">
             <p>Active</p>
             <h2 id="activeCount">0</h2>
             <span>Currently valid</span>
         </div>
+
         <div class="stat-card">
             <p>Expired</p>
             <h2 id="expiredCount">0</h2>
             <span>Renewal required</span>
         </div>
+
         <div class="stat-card">
             <p>Pending</p>
             <h2 id="pendingCount">0</h2>
             <span>Starts in the future</span>
         </div>
+
     </section>
 
     <section class="content-card">
+
         <div class="section-heading">
             <div>
                 <h2>All Memberships</h2>
@@ -68,17 +88,23 @@
         </div>
 
         <div class="toolbar">
-            <input type="search" id="searchInput" placeholder="Search member or plan...">
+
+            <input type="search" id="searchInput"
+                placeholder="Search member or plan...">
+
             <select id="statusFilter">
                 <option value="All">All Status</option>
                 <option value="Active">Active</option>
                 <option value="Expired">Expired</option>
                 <option value="Pending">Pending</option>
             </select>
+
         </div>
 
         <div class="table-wrap">
+
             <table>
+
                 <thead>
                     <tr>
                         <th>MEMBER</th>
@@ -90,65 +116,94 @@
                         <th>ACTIONS</th>
                     </tr>
                 </thead>
+
                 <tbody id="membershipTable">
                     <tr>
-                        <td colspan="7" class="empty-row">Loading memberships...</td>
+                        <td colspan="7" class="empty-row">
+                            Loading memberships...
+                        </td>
                     </tr>
                 </tbody>
+
             </table>
+
         </div>
+
     </section>
+
 </main>
 
 <div class="modal" id="membershipModal">
+
     <div class="modal-content">
+
         <div class="modal-header">
+
             <div>
                 <p class="eyebrow">FITLIFE / SUBSCRIPTION</p>
                 <h2 id="modalTitle">Add Membership</h2>
             </div>
-            <button class="close-btn" id="closeModalBtn">Ã—</button>
+
+            <button class="close-btn" id="closeModalBtn" type="button">
+                &#215;
+            </button>
+
         </div>
 
         <form id="membershipForm">
+
             <input type="hidden" id="membershipId">
 
             <label for="memberName">Member Name</label>
             <select id="memberName" required></select>
 
             <label for="membershipPlan">Membership Plan</label>
+
             <select id="membershipPlan" required>
-                <option value="Monthly">Monthly - â‚¹1,000</option>
-                <option value="Quarterly">Quarterly - â‚¹2,700</option>
-                <option value="Half-Yearly">Half-Yearly - â‚¹5,000</option>
-                <option value="Yearly">Yearly - â‚¹9,000</option>
+                <option value="Monthly">Monthly - &#8377;1,000</option>
+                <option value="Quarterly">Quarterly - &#8377;2,700</option>
+                <option value="Half-Yearly">Half-Yearly - &#8377;5,000</option>
+                <option value="Yearly">Yearly - &#8377;9,000</option>
             </select>
 
             <div class="form-row">
+
                 <div>
                     <label for="startDate">Start Date</label>
                     <input type="date" id="startDate" required>
                 </div>
+
                 <div>
                     <label for="endDate">End Date</label>
                     <input type="date" id="endDate" readonly>
                 </div>
+
             </div>
 
             <div class="price-preview">
                 <span>Membership Amount</span>
-                <strong id="pricePreview">â‚¹1,000</strong>
+                <strong id="pricePreview">&#8377;1,000</strong>
             </div>
 
             <div class="form-actions">
-                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
-                <button type="submit" class="primary-btn">Save Membership</button>
+
+                <button type="button" class="secondary-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Membership
+                </button>
+
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <script src="js/memberships.js"></script>
+
 </body>
 </html>
-

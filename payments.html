@@ -6,22 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitLife | Payment Management</title>
     <link rel="stylesheet" href="css/payments.css">
-<script src="js/admin-guard.js"></script></head>
+
+    <script src="js/admin-guard.js"></script>
+
+    <style>
+        .member-mode .admin-only {
+            display: none !important;
+        }
+    </style>
+</head>
 <body>
 
 <div class="sidebar">
     <div class="logo">FIT<span>LIFE</span></div>
     <p class="menu-title">MAIN MENU</p>
-    <a href="admin-dashboard.html">â–¦ Dashboard</a>
-    <a href="members.html">â™™ Members</a>
-    <a href="trainers.html">â™Ÿ Trainers</a>
-    <a href="workouts.html">â–£ Workouts</a>
-    <a href="appointments.html">â–¤ Appointments</a>
-    <a href="attendance.html">â—· Attendance</a>
-    <a href="memberships.html">â—‡ Memberships</a>
-    <a class="active" href="payments.html">â‚¹ Payments</a>
+
+    <a href="admin-dashboard.html">&#9632; Dashboard</a>
+    <a href="members.html">&#9827; Members</a>
+    <a href="trainers.html">&#9826; Trainers</a>
+    <a href="workouts.html">&#9635; Workouts</a>
+    <a href="appointments.html">&#9634; Appointments</a>
+    <a href="attendance.html">&#9673; Attendance</a>
+    <a href="memberships.html">&#9671; Memberships</a>
+    <a class="active" href="payments.html">&#8377; Payments</a>
+
     <div class="sidebar-bottom">
-        <a href="auth.html">â†ª Logout</a>
+        <a href="auth.html">&#8617; Logout</a>
     </div>
 </div>
 
@@ -33,25 +43,31 @@
             <h1>Payment Management</h1>
             <p class="subtitle">Track transactions and membership payments.</p>
         </div>
-        <button class="primary-btn" id="addPaymentBtn">ï¼‹ Record Payment</button>
+
+        <button class="primary-btn admin-only" id="addPaymentBtn">
+            &#43; Record Payment
+        </button>
     </header>
 
     <section class="stats-grid">
         <div class="stat-card">
             <p>Total Revenue</p>
-            <h2 id="revenueCount">â‚¹0</h2>
+            <h2 id="revenueCount">&#8377;0</h2>
             <span>Successful payments</span>
         </div>
+
         <div class="stat-card">
             <p>Total Transactions</p>
             <h2 id="totalCount">0</h2>
             <span>All payment records</span>
         </div>
+
         <div class="stat-card">
             <p>Pending Payments</p>
             <h2 id="pendingCount">0</h2>
             <span>Awaiting payment</span>
         </div>
+
         <div class="stat-card">
             <p>Failed Payments</p>
             <h2 id="failedCount">0</h2>
@@ -68,13 +84,16 @@
         </div>
 
         <div class="toolbar">
-            <input type="search" id="searchInput" placeholder="Search member or transaction ID...">
+            <input type="search" id="searchInput"
+                placeholder="Search member or transaction ID...">
+
             <select id="statusFilter">
                 <option value="All">All Status</option>
                 <option value="Paid">Paid</option>
                 <option value="Pending">Pending</option>
                 <option value="Failed">Failed</option>
             </select>
+
             <select id="methodFilter">
                 <option value="All">All Methods</option>
                 <option value="UPI">UPI</option>
@@ -98,9 +117,12 @@
                         <th>ACTIONS</th>
                     </tr>
                 </thead>
+
                 <tbody id="paymentTable">
                     <tr>
-                        <td colspan="8" class="empty-row">Loading payments...</td>
+                        <td colspan="8" class="empty-row">
+                            Loading payments...
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -109,7 +131,7 @@
 
 </main>
 
-<div class="modal" id="paymentModal">
+<div class="modal admin-only" id="paymentModal">
     <div class="modal-content">
 
         <div class="modal-header">
@@ -117,7 +139,8 @@
                 <p class="eyebrow">FITLIFE / TRANSACTION</p>
                 <h2 id="modalTitle">Record Payment</h2>
             </div>
-            <button class="close-btn" id="closeModalBtn">Ã—</button>
+
+            <button class="close-btn" id="closeModalBtn">&#215;</button>
         </div>
 
         <form id="paymentForm">
@@ -134,8 +157,9 @@
                 <option value="Yearly">Yearly</option>
             </select>
 
-            <label for="paymentAmount">Amount (â‚¹)</label>
-            <input type="number" id="paymentAmount" min="1" placeholder="Enter payment amount" required>
+            <label for="paymentAmount">Amount (&#8377;)</label>
+            <input type="number" id="paymentAmount" min="1"
+                placeholder="Enter payment amount" required>
 
             <label for="paymentMethod">Payment Method</label>
             <select id="paymentMethod" required>
@@ -161,14 +185,19 @@
             </div>
 
             <div class="form-actions">
-                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
-                <button type="submit" class="primary-btn">Save Payment</button>
+                <button type="button" class="secondary-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Payment
+                </button>
             </div>
         </form>
     </div>
 </div>
 
 <script src="js/payments.js"></script>
+
 </body>
 </html>
-

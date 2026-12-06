@@ -6,22 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitLife | Attendance Management</title>
     <link rel="stylesheet" href="css/attendance.css">
-<script src="js/admin-guard.js"></script></head>
+
+    <script src="js/admin-guard.js"></script>
+</head>
 <body>
 
 <div class="sidebar">
     <div class="logo">FIT<span>LIFE</span></div>
     <p class="menu-title">MAIN MENU</p>
-    <a href="admin-dashboard.html">â–¦ Dashboard</a>
-    <a href="members.html">â™™ Members</a>
-    <a href="trainers.html">â™Ÿ Trainers</a>
-    <a href="workouts.html">â–£ Workouts</a>
-    <a href="appointments.html">â–¤ Appointments</a>
-    <a class="active" href="attendance.html">â—· Attendance</a>
-    <a href="memberships.html">â—‡ Memberships</a>
-    <a href="payments.html">â‚¹ Payments</a>
+
+    <a href="admin-dashboard.html">&#9632; Dashboard</a>
+    <a href="members.html">&#9827; Members</a>
+    <a href="trainers.html">&#9826; Trainers</a>
+    <a href="workouts.html">&#9635; Workouts</a>
+    <a href="appointments.html">&#9634; Appointments</a>
+    <a class="active" href="attendance.html">&#9673; Attendance</a>
+    <a href="memberships.html">&#9671; Memberships</a>
+    <a href="payments.html">&#8377; Payments</a>
+
     <div class="sidebar-bottom">
-        <a href="auth.html">â†ª Logout</a>
+        <a href="auth.html">&#8617; Logout</a>
     </div>
 </div>
 
@@ -33,33 +37,42 @@
             <h1>Attendance Management</h1>
             <p class="subtitle">Track member visits and daily gym attendance.</p>
         </div>
-        <button class="primary-btn" id="addAttendanceBtn">ï¼‹ Mark Attendance</button>
+
+        <button class="primary-btn" id="addAttendanceBtn">
+            &#43; Mark Attendance
+        </button>
     </header>
 
     <section class="stats-grid">
+
         <div class="stat-card">
             <p>Total Records</p>
             <h2 id="totalCount">0</h2>
             <span>Attendance entries</span>
         </div>
+
         <div class="stat-card">
             <p>Present</p>
             <h2 id="presentCount">0</h2>
             <span>Members checked in</span>
         </div>
+
         <div class="stat-card">
             <p>Absent</p>
             <h2 id="absentCount">0</h2>
             <span>Members absent</span>
         </div>
+
         <div class="stat-card">
             <p>Late</p>
             <h2 id="lateCount">0</h2>
             <span>Late arrivals</span>
         </div>
+
     </section>
 
     <section class="content-card">
+
         <div class="section-heading">
             <div>
                 <h2>Attendance Records</h2>
@@ -68,8 +81,11 @@
         </div>
 
         <div class="toolbar">
-            <input type="search" id="searchInput" placeholder="Search member name...">
+            <input type="search" id="searchInput"
+                placeholder="Search member name...">
+
             <input type="date" id="dateFilter">
+
             <select id="statusFilter">
                 <option value="All">All Status</option>
                 <option value="Present">Present</option>
@@ -90,28 +106,36 @@
                         <th>ACTIONS</th>
                     </tr>
                 </thead>
+
                 <tbody id="attendanceTable">
                     <tr>
-                        <td colspan="6" class="empty-row">No attendance records yet.</td>
+                        <td colspan="6" class="empty-row">
+                            No attendance records yet.
+                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
+
     </section>
 
 </main>
 
 <div class="modal" id="attendanceModal">
+
     <div class="modal-content">
+
         <div class="modal-header">
             <div>
                 <p class="eyebrow">FITLIFE / ATTENDANCE</p>
                 <h2 id="modalTitle">Mark Attendance</h2>
             </div>
-            <button class="close-btn" id="closeModalBtn">Ã—</button>
+
+            <button class="close-btn" id="closeModalBtn">&#215;</button>
         </div>
 
         <form id="attendanceForm">
+
             <input type="hidden" id="attendanceId">
 
             <label for="memberName">Member Name</label>
@@ -125,6 +149,7 @@
                     <label for="checkIn">Check-in Time</label>
                     <input type="time" id="checkIn">
                 </div>
+
                 <div>
                     <label for="checkOut">Check-out Time</label>
                     <input type="time" id="checkOut">
@@ -139,14 +164,22 @@
             </select>
 
             <div class="form-actions">
-                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
-                <button type="submit" class="primary-btn">Save Attendance</button>
+
+                <button type="button" class="secondary-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Attendance
+                </button>
+
             </div>
+
         </form>
     </div>
 </div>
 
 <script src="js/attendance.js"></script>
+
 </body>
 </html>
-

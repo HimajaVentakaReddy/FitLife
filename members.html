@@ -5,453 +5,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>FitLife | Member Management</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/members.css">
-<script src="js/admin-guard.js"></script></head>
+    <script src="js/admin-guard.js"></script>
+</head>
 
 <body>
 
-    <div class="dashboard-layout">
+<div class="dashboard-layout">
 
-        <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-        <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="logo">FIT<span>LIFE</span>.</a>
 
-            <a href="index.html" class="logo">
-                FIT<span>LIFE</span>.
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="admin-dashboard.html" class="side-link">
+                <span>&#9632;</span> Dashboard
             </a>
 
-            <p class="menu-heading">MAIN MENU</p>
+            <a href="members.html" class="side-link active">
+                <span>&#128101;</span> Members
+            </a>
 
-            <nav class="side-nav">
+            <a href="trainers.html" class="side-link">
+                <span>&#127947;</span> Trainers
+            </a>
 
-                <a href="admin-dashboard.html" class="side-link">
-                    <span>â–¦</span> Dashboard
-                </a>
+            <a href="workouts.html" class="side-link">
+                <span>&#127939;</span> Workouts
+            </a>
 
-                <a href="members.html" class="side-link active">
-                    <span>â™Ÿ</span> Members
-                </a>
+            <a href="appointments.html" class="side-link">
+                <span>&#128197;</span> Appointments
+            </a>
 
-                <a href="trainers.html" class="side-link">
-                    <span>â™œ</span> Trainers
-                </a>
+            <a href="attendance.html" class="side-link">
+                <span>&#10003;</span> Attendance
+            </a>
 
-                <a href="workouts.html" class="side-link">
-                    <span>â—†</span> Workouts
-                </a>
+            <p class="menu-heading">MANAGEMENT</p>
 
-                <a href="appointments.html" class="side-link">
-                    <span>â–£</span> Appointments
-                </a>
+            <a href="memberships.html" class="side-link">
+                <span>&#9733;</span> Memberships
+            </a>
 
-                <a href="attendance.html" class="side-link">
-                    <span>â—·</span> Attendance
-                </a>
+            <a href="payments.html" class="side-link">
+                <span>&#8377;</span> Payments
+            </a>
 
-                <p class="menu-heading">MANAGEMENT</p>
+        </nav>
 
-                <a href="memberships.html" class="side-link">
-                    <span>âœ¦</span> Memberships
-                </a>
+        <div class="sidebar-bottom">
 
-                <a href="payments.html" class="side-link">
-                    <span>â‚¹</span> Payments
-                </a>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <div class="admin-profile">
-                    <div class="profile-avatar">A</div>
-
-                    <div>
-                        <h4>Administrator</h4>
-                        <p>System Admin</p>
-                    </div>
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <p>System Admin</p>
                 </div>
+            </div>
 
-                <a href="auth.html" class="logout-link">
-                    â†ª Logout
-                </a>
+            <a href="auth.html" class="logout-link">
+                &#10162; Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+                    &#9776;
+                </button>
+
+                <div>
+                    <p class="welcome-text">MEMBER MANAGEMENT</p>
+                    <h1>Gym Members</h1>
+                </div>
 
             </div>
 
-        </aside>
+            <div class="topbar-right">
+                <span id="currentDate" class="current-date"></span>
+                <div class="top-avatar">A</div>
+            </div>
 
+        </header>
 
-        <!-- MAIN CONTENT -->
+        <section class="page-content">
 
-        <main class="main-content">
-
-            <!-- TOPBAR -->
-
-            <header class="topbar">
-
-                <div class="topbar-left">
-
-                    <button id="menuToggle" class="menu-toggle">
-                        â˜°
-                    </button>
-
-                    <div>
-                        <p class="welcome-text">MEMBER MANAGEMENT</p>
-                        <h1>Gym Members</h1>
-                    </div>
-
-                </div>
-
-                <div class="topbar-right">
-
-                    <span id="currentDate" class="current-date"></span>
-
-                    <div class="top-avatar">A</div>
-
-                </div>
-
-            </header>
-
-
-            <section class="page-content">
-
-
-                <!-- PAGE INTRO -->
-
-                <div class="page-heading">
-
-                    <div>
-                        <h2>Member Directory</h2>
-
-                        <p>
-                            Manage your gym members and their
-                            membership information.
-                        </p>
-                    </div>
-
-                    <button class="primary-button" id="addMemberBtn">
-                        + Add New Member
-                    </button>
-
-                </div>
-
-
-                <!-- STATISTICS -->
-
-                <div class="member-stats">
-
-                    <div class="stat-card">
-                        <p>Total Members</p>
-                        <h2 id="totalMembers">0</h2>
-                        <span>Registered members</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Active Members</p>
-                        <h2 id="activeMembers">0</h2>
-                        <span>Currently active</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Expired Members</p>
-                        <h2 id="expiredMembers">0</h2>
-                        <span>Membership expired</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Pending Members</p>
-                        <h2 id="pendingMembers">0</h2>
-                        <span>Awaiting activation</span>
-                    </div>
-
-                </div>
-
-
-                <!-- MEMBER TABLE -->
-
-                <div class="member-panel">
-
-                    <div class="panel-heading">
-
-                        <div>
-                            <p class="section-label">MEMBER RECORDS</p>
-                            <h2>All Members</h2>
-                        </div>
-
-                        <span class="record-count" id="recordCount">
-                            0 Members
-                        </span>
-
-                    </div>
-
-
-                    <!-- SEARCH AND FILTER -->
-
-                    <div class="filter-section">
-
-                        <div class="search-box">
-
-                            <span>âŒ•</span>
-
-                            <input
-                                type="text"
-                                id="searchInput"
-                                placeholder="Search by name or email..."
-                            >
-
-                        </div>
-
-
-                        <select id="statusFilter">
-
-                            <option value="all">All Status</option>
-
-                            <option value="Active">Active</option>
-
-                            <option value="Expired">Expired</option>
-
-                            <option value="Pending">Pending</option>
-
-                        </select>
-
-
-                        <select id="planFilter">
-
-                            <option value="all">All Plans</option>
-
-                            <option value="Basic">Basic</option>
-
-                            <option value="Premium">Premium</option>
-
-                            <option value="Elite">Elite</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- TABLE -->
-
-                    <div class="table-container">
-
-                        <table>
-
-                            <thead>
-
-                                <tr>
-                                    <th>MEMBER</th>
-                                    <th>PHONE</th>
-                                    <th>PLAN</th>
-                                    <th>JOIN DATE</th>
-                                    <th>EXPIRY DATE</th>
-                                    <th>STATUS</th>
-                                    <th>ACTIONS</th>
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="membersTableBody">
-                                <!-- JavaScript displays members here -->
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-
-                    <div class="empty-state" id="emptyState">
-                        <div>â™Ÿ</div>
-                        <h3>No members found</h3>
-                        <p>Try changing your search or add a new member.</p>
-                    </div>
-
-
-                </div>
-
-                <footer class="page-footer">
-                    Â© 2026 FitLife. All Rights Reserved.
-                </footer>
-
-            </section>
-
-        </main>
-
-    </div>
-
-
-    <!-- ADD / EDIT MEMBER MODAL -->
-
-    <div class="modal-overlay" id="memberModal">
-
-        <div class="member-modal">
-
-            <div class="modal-heading">
+            <div class="page-heading">
 
                 <div>
-                    <p class="section-label">FITLIFE MANAGEMENT</p>
-                    <h2 id="modalTitle">Add New Member</h2>
+                    <h2>Member Directory</h2>
+                    <p>Manage your gym members and their membership information.</p>
                 </div>
 
-                <button id="closeModal" class="close-button">
-                    Ã—
+                <button class="primary-button" id="addMemberBtn">
+                    + Add New Member
                 </button>
 
             </div>
 
+            <div class="member-stats">
 
-            <form id="memberForm">
+                <div class="stat-card">
+                    <p>Total Members</p>
+                    <h2 id="totalMembers">0</h2>
+                    <span>Registered members</span>
+                </div>
 
-                <div class="form-grid">
+                <div class="stat-card">
+                    <p>Active Members</p>
+                    <h2 id="activeMembers">0</h2>
+                    <span>Currently active</span>
+                </div>
 
-                    <div class="form-group full-width">
+                <div class="stat-card">
+                    <p>Expired Members</p>
+                    <h2 id="expiredMembers">0</h2>
+                    <span>Membership expired</span>
+                </div>
 
-                        <label for="memberName">Full Name *</label>
+                <div class="stat-card">
+                    <p>Pending Members</p>
+                    <h2 id="pendingMembers">0</h2>
+                    <span>Awaiting activation</span>
+                </div>
 
-                        <input
-                            type="text"
-                            id="memberName"
-                            placeholder="Enter member name"
-                            minlength="3"
-                            required
-                        >
+            </div>
 
+            <div class="member-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="section-label">MEMBER RECORDS</p>
+                        <h2>All Members</h2>
                     </div>
 
-
-                    <div class="form-group">
-
-                        <label for="memberEmail">Email Address *</label>
-
-                        <input
-                            type="email"
-                            id="memberEmail"
-                            placeholder="Enter email"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="memberPhone">Phone Number *</label>
-
-                        <input
-                            type="tel"
-                            id="memberPhone"
-                            placeholder="10 digit phone number"
-                            pattern="[0-9]{10}"
-                            maxlength="10"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="memberGender">Gender *</label>
-
-                        <select id="memberGender" required>
-
-                            <option value="">Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Other">Other</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="memberPlan">Membership Plan *</label>
-
-                        <select id="memberPlan" required>
-
-                            <option value="">Select Plan</option>
-                            <option value="Basic">Basic</option>
-                            <option value="Premium">Premium</option>
-                            <option value="Elite">Elite</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="joinDate">Join Date *</label>
-
-                        <input type="date" id="joinDate" required>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="expiryDate">Expiry Date *</label>
-
-                        <input type="date" id="expiryDate" required>
-
-                    </div>
-
-
-                    <div class="form-group full-width">
-
-                        <label for="memberStatus">Member Status *</label>
-
-                        <select id="memberStatus" required>
-
-                            <option value="Active">Active</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Expired">Expired</option>
-
-                        </select>
-
-                    </div>
+                    <span class="record-count" id="recordCount">
+                        0 Members
+                    </span>
 
                 </div>
 
+                <div class="filter-section">
 
-                <p id="formMessage" class="form-message"
-                    aria-live="polite"></p>
+                    <div class="search-box">
+                        <span>&#9906;</span>
+                        <input type="text" id="searchInput"
+                            placeholder="Search by name or email...">
+                    </div>
 
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Expired">Expired</option>
+                        <option value="Pending">Pending</option>
+                    </select>
 
-                <div class="modal-actions">
-
-                    <button type="button"
-                        id="cancelModal"
-                        class="cancel-button">
-                        Cancel
-                    </button>
-
-                    <button type="submit"
-                        class="primary-button">
-                        Save Member
-                    </button>
+                    <select id="planFilter">
+                        <option value="all">All Plans</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Elite">Elite</option>
+                    </select>
 
                 </div>
 
-            </form>
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>MEMBER</th>
+                                <th>PHONE</th>
+                                <th>PLAN</th>
+                                <th>JOIN DATE</th>
+                                <th>EXPIRY DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="membersTableBody">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <div>&#128101;</div>
+                    <h3>No members found</h3>
+                    <p>Try changing your search or add a new member.</p>
+                </div>
+
+            </div>
+
+            <footer class="page-footer">
+                &#169; 2026 FitLife. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="modal-overlay" id="memberModal">
+
+    <div class="member-modal">
+
+        <div class="modal-heading">
+
+            <div>
+                <p class="section-label">FITLIFE MANAGEMENT</p>
+                <h2 id="modalTitle">Add New Member</h2>
+            </div>
+
+            <button id="closeModal" class="close-button" type="button">
+                &#215;
+            </button>
 
         </div>
 
+        <form id="memberForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="memberName">Full Name *</label>
+                    <input type="text" id="memberName"
+                        placeholder="Enter member name" minlength="3" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberEmail">Email Address *</label>
+                    <input type="email" id="memberEmail"
+                        placeholder="Enter email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberPhone">Phone Number *</label>
+                    <input type="tel" id="memberPhone"
+                        placeholder="10 digit phone number"
+                        pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberGender">Gender *</label>
+                    <select id="memberGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberPlan">Membership Plan *</label>
+                    <select id="memberPlan" required>
+                        <option value="">Select Plan</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Elite">Elite</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="joinDate">Join Date *</label>
+                    <input type="date" id="joinDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date *</label>
+                    <input type="date" id="expiryDate" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="memberStatus">Member Status *</label>
+                    <select id="memberStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Expired">Expired</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelModal" class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Member
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
+</div>
 
-    <script src="js/members.js"></script>
+<script src="js/members.js"></script>
 
 </body>
-
 </html>
-

@@ -7,41 +7,154 @@
 <title>FitLife | Admin Dashboard</title>
 <link rel="stylesheet" href="css/admin.css">
 <script src="js/admin-guard.js"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101310;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303930}
-.logo{font-size:27px;font-weight:800;color:#b5f532}
-button{background:#b5f532;border:0;border-radius:8px;padding:12px 22px;font-weight:bold;cursor:pointer}
-main{max-width:1400px;margin:auto;padding:30px 5%}
-.welcome{background:#1b2519;padding:28px;border:1px solid #303930;border-radius:16px;margin-bottom:30px}
-.welcome h1{margin-top:0;font-size:30px}
-.green{color:#b5f532}
-h2{margin:30px 0 18px}
-.stats,.links{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card,.link{background:#191f19;border:1px solid #303930;border-radius:14px;padding:22px}
-.card p,.link p{color:#aab3a8}
-.icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#29351f;color:#b5f532;border-radius:11px;font-size:14px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
-.number{font-size:30px;font-weight:bold;color:#b5f532}
-.link{display:block;text-decoration:none;color:white;transition:.2s}
-.link:hover{border-color:#b5f532;transform:translateY(-3px)}
-.link h3{color:#b5f532;margin-top:0}
-.link p{margin-bottom:0}
-.activity{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.empty{color:#aab3a8;margin-top:15px}
-footer{text-align:center;color:#879087;padding:28px}
-@media(max-width:850px){.stats,.links{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:550px){.stats,.links,.activity{grid-template-columns:1fr}.welcome h1{font-size:24px}}
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #101310;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303930;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #b5f532;
+}
+
+button {
+    background: #b5f532;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+.welcome {
+    background: #1b2519;
+    padding: 28px;
+    border: 1px solid #303930;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    margin-top: 0;
+    font-size: 30px;
+}
+
+.green { color: #b5f532; }
+
+h2 { margin: 30px 0 18px; }
+
+.stats, .links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.card, .link {
+    background: #191f19;
+    border: 1px solid #303930;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.card p, .link p { color: #aab3a8; }
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #29351f;
+    color: #b5f532;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #b5f532;
+}
+
+.link {
+    display: block;
+    text-decoration: none;
+    color: white;
+    transition: .2s;
+}
+
+.link:hover {
+    border-color: #b5f532;
+    transform: translateY(-3px);
+}
+
+.link h3 {
+    color: #b5f532;
+    margin-top: 0;
+}
+
+.link p { margin-bottom: 0; }
+
+.activity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.empty {
+    color: #aab3a8;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #879087;
+    padding: 28px;
+}
+
+@media(max-width:850px) {
+    .stats, .links { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:550px) {
+    .stats, .links, .activity { grid-template-columns: 1fr; }
+    .welcome h1 { font-size: 24px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
     <div class="logo">FITLIFE.</div>
-    <button onclick="logout()">Logout</button>
+    <button onclick="logout()">&#10162; Logout</button>
 </header>
 
 <main>
+
     <section class="welcome">
         <h1>Welcome, <span class="green" id="adminName">Admin</span>!</h1>
         <p>Your gym management overview.</p>
@@ -51,38 +164,118 @@ footer{text-align:center;color:#879087;padding:28px}
     <h2>Dashboard Overview</h2>
 
     <section class="stats">
-        <div class="card"><div class="icon">MB</div><p>Total Members</p><div class="number" id="membersCount">0</div></div>
-        <div class="card"><div class="icon">TR</div><p>Total Trainers</p><div class="number" id="trainersCount">0</div></div>
-        <div class="card"><div class="icon">MS</div><p>Active Memberships</p><div class="number" id="membershipsCount">0</div></div>
-        <div class="card"><div class="icon">₹</div><p>This Month Revenue</p><div class="number" id="revenue">₹0</div></div>
-        <div class="card"><div class="icon">AT</div><p>Today's Attendance</p><div class="number" id="attendanceCount">0</div></div>
-        <div class="card"><div class="icon">AP</div><p>Total Appointments</p><div class="number" id="appointmentsCount">0</div></div>
-        <div class="card"><div class="icon">WO</div><p>Total Workouts</p><div class="number" id="workoutsCount">0</div></div>
-        <div class="card"><div class="icon">PY</div><p>Total Payments</p><div class="number" id="paymentsCount">0</div></div>
+
+        <div class="card">
+            <div class="icon">&#9823;</div>
+            <p>Total Members</p>
+            <div class="number" id="membersCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#9813;</div>
+            <p>Total Trainers</p>
+            <div class="number" id="trainersCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#9733;</div>
+            <p>Active Memberships</p>
+            <div class="number" id="membershipsCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#8377;</div>
+            <p>This Month Revenue</p>
+            <div class="number" id="revenue">&#8377;0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#10003;</div>
+            <p>Today's Attendance</p>
+            <div class="number" id="attendanceCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#128197;</div>
+            <p>Total Appointments</p>
+            <div class="number" id="appointmentsCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#9670;</div>
+            <p>Total Workouts</p>
+            <div class="number" id="workoutsCount">0</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">&#8377;</div>
+            <p>Total Payments</p>
+            <div class="number" id="paymentsCount">0</div>
+        </div>
+
     </section>
 
     <h2>Management Center</h2>
+
     <section class="links">
-        <a class="link" href="members.html"><h3>Members</h3><p>Manage gym members</p></a>
-        <a class="link" href="trainers.html"><h3>Trainers</h3><p>Manage trainers</p></a>
-        <a class="link" href="workouts.html"><h3>Workouts</h3><p>Manage workout programs</p></a>
-        <a class="link" href="memberships.html"><h3>Memberships</h3><p>Manage membership plans</p></a>
-        <a class="link" href="payments.html"><h3>Payments</h3><p>View payment records</p></a>
-        <a class="link" href="appointments.html"><h3>Appointments</h3><p>Manage appointments</p></a>
-        <a class="link" href="attendance.html"><h3>Attendance</h3><p>Track gym attendance</p></a>
+
+        <a class="link" href="members.html">
+            <h3>&#9823; Members</h3>
+            <p>Manage gym members</p>
+        </a>
+
+        <a class="link" href="trainers.html">
+            <h3>&#9813; Trainers</h3>
+            <p>Manage trainers</p>
+        </a>
+
+        <a class="link" href="workouts.html">
+            <h3>&#9670; Workouts</h3>
+            <p>Manage workout programs</p>
+        </a>
+
+        <a class="link" href="memberships.html">
+            <h3>&#9733; Memberships</h3>
+            <p>Manage membership plans</p>
+        </a>
+
+        <a class="link" href="payments.html">
+            <h3>&#8377; Payments</h3>
+            <p>View payment records</p>
+        </a>
+
+        <a class="link" href="appointments.html">
+            <h3>&#128197; Appointments</h3>
+            <p>Manage appointments</p>
+        </a>
+
+        <a class="link" href="attendance.html">
+            <h3>&#10003; Attendance</h3>
+            <p>Track gym attendance</p>
+        </a>
+
     </section>
 
     <h2>Recent Activity</h2>
+
     <section class="activity">
+
         <div class="card">
             <h3>Recent Members</h3>
-            <div class="empty">Member records are available in Member Management.</div>
+            <div class="empty">
+                Member records are available in Member Management.
+            </div>
         </div>
+
         <div class="card">
             <h3>Recent Payments</h3>
-            <div class="empty">Payment records are available in Payment Management.</div>
+            <div class="empty">
+                Payment records are available in Payment Management.
+            </div>
         </div>
+
     </section>
+
 </main>
 
 <footer>FitLife Fitness Management System | 2026</footer>
@@ -102,5 +295,6 @@ function logout() {
     window.location.href = "auth.html";
 }
 </script>
+
 </body>
 </html>

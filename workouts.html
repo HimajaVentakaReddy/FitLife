@@ -1,25 +1,24 @@
 ﻿
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>FitLife | Workout Management</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/workouts.css">
-<script src="js/admin-guard.js"></script></head>
+    <script src="js/admin-guard.js"></script>
+</head>
 
 <body>
 
 <div class="dashboard-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
         <a href="index.html" class="logo">
@@ -30,17 +29,39 @@
 
         <nav class="side-nav">
 
-            <a href="admin-dashboard.html" class="side-link">â–¦ Dashboard</a>
-            <a href="members.html" class="side-link">â™Ÿ Members</a>
-            <a href="trainers.html" class="side-link">â™œ Trainers</a>
-            <a href="workouts.html" class="side-link active">â—† Workouts</a>
-            <a href="appointments.html" class="side-link">â–£ Appointments</a>
-            <a href="attendance.html" class="side-link">â—· Attendance</a>
+            <a href="admin-dashboard.html" class="side-link">
+                <span>&#9632;</span> Dashboard
+            </a>
+
+            <a href="members.html" class="side-link">
+                <span>&#128101;</span> Members
+            </a>
+
+            <a href="trainers.html" class="side-link">
+                <span>&#127947;</span> Trainers
+            </a>
+
+            <a href="workouts.html" class="side-link active">
+                <span>&#127939;</span> Workouts
+            </a>
+
+            <a href="appointments.html" class="side-link">
+                <span>&#128197;</span> Appointments
+            </a>
+
+            <a href="attendance.html" class="side-link">
+                <span>&#10003;</span> Attendance
+            </a>
 
             <p class="menu-heading">MANAGEMENT</p>
 
-            <a href="memberships.html" class="side-link">âœ¦ Memberships</a>
-            <a href="payments.html" class="side-link">â‚¹ Payments</a>
+            <a href="memberships.html" class="side-link">
+                <span>&#9733;</span> Memberships
+            </a>
+
+            <a href="payments.html" class="side-link">
+                <span>&#8377;</span> Payments
+            </a>
 
         </nav>
 
@@ -54,21 +75,23 @@
                 </div>
             </div>
 
-            <a href="auth.html" class="logout-link">â†ª Logout</a>
+            <a href="auth.html" class="logout-link">
+                &#10162; Logout
+            </a>
 
         </div>
 
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="topbar">
 
             <div class="topbar-left">
 
-                <button id="menuToggle" class="menu-toggle">â˜°</button>
+                <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+                    &#9776;
+                </button>
 
                 <div>
                     <p class="welcome-text">FITNESS PROGRAMS</p>
@@ -84,10 +107,8 @@
 
         </header>
 
-
         <section class="page-content">
 
-            <!-- HEADING -->
             <div class="page-heading">
 
                 <div>
@@ -95,14 +116,12 @@
                     <p>Create, organize and manage fitness programs.</p>
                 </div>
 
-                <button class="primary-button" id="addWorkoutBtn">
+                <button class="primary-button admin-only" id="addWorkoutBtn">
                     + Add Workout
                 </button>
 
             </div>
 
-
-            <!-- STATISTICS -->
             <div class="workout-stats">
 
                 <div class="stat-card">
@@ -131,17 +150,12 @@
 
             </div>
 
-
-            <!-- SEARCH AND FILTER -->
             <div class="filter-panel">
 
                 <div class="search-box">
-                    <span>âŒ•</span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search workout programs..."
-                    >
+                    <span>&#9906;</span>
+                    <input type="text" id="searchInput"
+                        placeholder="Search workout programs...">
                 </div>
 
                 <select id="categoryFilter">
@@ -162,23 +176,16 @@
 
             </div>
 
-
-            <!-- WORKOUT CARDS -->
             <div class="workout-grid" id="workoutGrid"></div>
 
-
-            <!-- EMPTY STATE -->
             <div class="empty-state" id="emptyState">
-
-                <div>â—†</div>
+                <div>&#127939;</div>
                 <h3>No workouts found</h3>
                 <p>Try another search or add a new workout program.</p>
-
             </div>
 
-
             <footer class="page-footer">
-                Â© 2026 FitLife. All Rights Reserved.
+                &#169; 2026 FitLife. All Rights Reserved.
             </footer>
 
         </section>
@@ -187,9 +194,7 @@
 
 </div>
 
-
-<!-- ADD / EDIT WORKOUT MODAL -->
-<div class="modal-overlay" id="workoutModal">
+<div class="modal-overlay admin-only" id="workoutModal">
 
     <div class="workout-modal">
 
@@ -200,10 +205,11 @@
                 <h2 id="modalTitle">Add New Workout</h2>
             </div>
 
-            <button id="closeModal" class="close-button">Ã—</button>
+            <button id="closeModal" class="close-button" type="button">
+                &#215;
+            </button>
 
         </div>
-
 
         <form id="workoutForm">
 
@@ -211,20 +217,13 @@
 
                 <div class="form-group full-width">
                     <label for="workoutName">Workout Name *</label>
-                    <input
-                        type="text"
-                        id="workoutName"
+                    <input type="text" id="workoutName"
                         placeholder="Example: Full Body Strength"
-                        minlength="3"
-                        maxlength="60"
-                        required
-                    >
+                        minlength="3" maxlength="60" required>
                 </div>
-
 
                 <div class="form-group">
                     <label for="workoutCategory">Category *</label>
-
                     <select id="workoutCategory" required>
                         <option value="">Select Category</option>
                         <option value="Strength">Strength</option>
@@ -235,10 +234,8 @@
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="workoutLevel">Difficulty Level *</label>
-
                     <select id="workoutLevel" required>
                         <option value="">Select Level</option>
                         <option value="Beginner">Beginner</option>
@@ -247,71 +244,44 @@
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="workoutDuration">Duration (Minutes) *</label>
-
-                    <input
-                        type="number"
-                        id="workoutDuration"
-                        min="5"
-                        max="300"
-                        placeholder="Example: 45"
-                        required
-                    >
+                    <input type="number" id="workoutDuration"
+                        min="5" max="300" placeholder="Example: 45" required>
                 </div>
-
 
                 <div class="form-group">
                     <label for="workoutCalories">Estimated Calories *</label>
-
-                    <input
-                        type="number"
-                        id="workoutCalories"
-                        min="1"
-                        max="3000"
-                        placeholder="Example: 300"
-                        required
-                    >
+                    <input type="number" id="workoutCalories"
+                        min="1" max="3000" placeholder="Example: 300" required>
                 </div>
-
 
                 <div class="form-group">
                     <label for="workoutTrainer">Assigned Trainer *</label>
-
                     <select id="workoutTrainer" required>
                         <option value="">Select Trainer</option>
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="workoutStatus">Program Status *</label>
-
                     <select id="workoutStatus" required>
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
                     </select>
                 </div>
 
-
                 <div class="form-group full-width">
                     <label for="workoutDescription">Workout Description *</label>
-
-                    <textarea
-                        id="workoutDescription"
-                        rows="4"
+                    <textarea id="workoutDescription" rows="4"
                         maxlength="300"
                         placeholder="Describe the workout program..."
-                        required
-                    ></textarea>
+                        required></textarea>
                 </div>
 
             </div>
 
-
             <p id="formMessage" class="form-message" aria-live="polite"></p>
-
 
             <div class="modal-actions">
 
@@ -331,9 +301,13 @@
 
 </div>
 
+<style>
+    .member-mode .admin-only {
+        display: none !important;
+    }
+</style>
 
 <script src="js/workouts.js"></script>
 
 </body>
 </html>
-
