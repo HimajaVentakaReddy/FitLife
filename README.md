@@ -1,60 +1,59 @@
 # 💪 FitLife – Fitness and Gym Management System
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-FitLife-b5f532?style=for-the-badge](https://img.shields.io/badge/Project-FitLife-b5f532?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Java-Spring%20Boot-orange?style=for-the-badge&logo=java](https://img.shields.io/badge/Java-Spring%20Boot-orange?style=for-the-badge\&logo=java)" />   \<img src="[https://img.shields.io/badge/Database-PostgreSQL-blue?style=for-the-badge&logo=postgresql](https://img.shields.io/badge/Database-PostgreSQL-blue?style=for-the-badge\&logo=postgresql)" />   \<img src="[https://img.shields.io/badge/Status-Live-success?style=for-the-badge](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)" /> \</p>
+<p align="center">
 
-\<p align="center">   \<b>A modern fitness and gym management platform designed to simplify gym operations and improve the fitness management experience.\</b> \</p>
+**🏋️ A Smart, Modern and Responsive Gym Management Platform**
 
-\<p align="center">   🌐 \<a href="[https://fitlife-bwgh.netlify.app/](https://fitlife-bwgh.netlify.app/)">\<b>OPEN FITLIFE – LIVE DEMO\</b>\</a> \</p>
+🌐 **[🚀 OPEN FITLIFE – LIVE DEMO](https://fitlife-bwgh.netlify.app/)**
+
+</p>
 
 ---
 
 ## 📌 About the Project
 
-**FitLife** is a full-stack Fitness and Gym Management System developed to manage gym activities through a simple, modern and responsive web application.
+**FitLife** is a full-stack Fitness and Gym Management System developed to simplify gym operations through a modern and user-friendly web application.
 
-It provides separate dashboards for administrators and members, making gym management easier and more organized.
+It provides separate dashboards for administrators and members, making gym management easier, faster and more organized.
 
-## ✨ Features
+## ✨ Key Features
 
 ### 🔐 Authentication
-
 - User registration and login
 - Separate Admin and Member dashboards
 - Role-based page access
 
 ### 🛠️ Admin Dashboard
-
-- Manage gym members
-- Manage trainers
-- Manage workout programs
-- Manage memberships
-- Manage payments
-- Manage appointments
-- Track attendance
-- View dashboard information
+- 👥 Manage gym members
+- 🏋️ Manage trainers
+- 💪 Manage workout programs
+- 📋 Manage memberships
+- 💳 Manage payments
+- 📅 Manage appointments
+- 📊 Track attendance
+- 📈 View dashboard information
 
 ### 🏃 Member Dashboard
-
-- Access the member dashboard
-- View trainer information
-- Explore available workouts
+- View personal dashboard
+- Explore trainer information
+- Browse available workouts
 - View payment information
 
 ## 🖥️ Technologies Used
 
-| Technology      | Purpose                       |
-| --------------- | ----------------------------- |
-| HTML5           | Web page structure            |
-| CSS3            | Styling and responsive design |
-| JavaScript      | Frontend functionality        |
-| Java            | Backend development           |
-| Spring Boot     | REST API development          |
-| Spring Data JPA | Database operations           |
-| PostgreSQL      | Database                      |
-| Maven           | Build management              |
-| Netlify         | Frontend deployment           |
-| Render          | Backend deployment            |
-| Git & GitHub    | Version control               |
+| Technology | Purpose |
+|---|---|
+| 🌐 HTML5 | Web page structure |
+| 🎨 CSS3 | Styling and responsive design |
+| ⚡ JavaScript | Frontend functionality |
+| ☕ Java | Backend development |
+| 🚀 Spring Boot | REST API development |
+| 🔗 Spring Data JPA | Database operations |
+| 🐘 PostgreSQL | Database |
+| 📦 Maven | Build management |
+| 🌍 Netlify | Frontend deployment |
+| ☁️ Render | Backend deployment |
+| 🐙 Git & GitHub | Version control |
 
 ## 🏗️ Project Structure
 
@@ -68,20 +67,7 @@ FitLife/
 │       └── Dockerfile
 │
 ├── css/
-│   ├── admin.css
-│   ├── auth.css
-│   ├── members.css
-│   ├── trainers.css
-│   ├── workouts.css
-│   └── ...
-│
 ├── js/
-│   ├── auth.js
-│   ├── admin.js
-│   ├── members.js
-│   ├── trainers.js
-│   ├── workouts.js
-│   └── ...
 │
 ├── index.html
 ├── auth.html
@@ -100,39 +86,41 @@ FitLife/
 
 ## 🚀 Live Deployment
 
-| Component | Platform          |
-| --------- | ----------------- |
-| Frontend  | Netlify           |
-| Backend   | Render            |
-| Database  | PostgreSQL (Neon) |
+| Component | Platform |
+|---|---|
+| Frontend | Netlify |
+| Backend | Render |
+| Database | PostgreSQL (Neon) |
 
-🌐 **Live Website:**
-[https://fitlife-bwgh.netlify.app/](https://fitlife-bwgh.netlify.app/)
+### 🌐 Live Website
 
-> Open the website, register a member account and log in to explore the member dashboard. The backend may take a little time to wake up if it has been idle.
+**👉 https://fitlife-bwgh.netlify.app/**
+
+Register a member account and log in to explore the member dashboard.
+
+*Note: The backend may take a little time to respond if it has been idle.*
 
 ## ⚙️ Run Locally
 
 ### Prerequisites
-
 - Java 17
 - PostgreSQL
-- VS Code
+- Visual Studio Code
 - Git
 
-### 1. Clone the repository
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/HimajaVentakaReddy/FitLife.git
 ```
 
-### 2. Open the project
+### 2️⃣ Open the Project
 
 ```bash
 cd FitLife
 ```
 
-### 3. Configure the database
+### 3️⃣ Configure the Database
 
 Create a PostgreSQL database named:
 
@@ -142,7 +130,7 @@ fitlife_db
 
 Configure your database URL, username and password in the backend environment variables or local application configuration.
 
-### 4. Run the backend
+### 4️⃣ Run the Backend
 
 ```bash
 cd backend/fitlife
@@ -154,22 +142,26 @@ For Windows PowerShell:
 .\mvnw.cmd spring-boot:run
 ```
 
-### 5. Open the frontend
+### 5️⃣ Open the Frontend
 
 Open `index.html` using VS Code Live Server or your preferred local web server.
 
 ## 🎯 Project Objective
 
-The main objective of FitLife is to provide a centralized platform for gym management, reduce manual work and make fitness-related information easier to access.
+The objective of FitLife is to provide a centralized platform for gym management, reduce manual work and make fitness-related information easier to access.
 
 ## 👩‍💻 Developed By
 
 **Himaja Venkata Reddy**
 
-Computer Science and Engineering Student
+🎓 Computer Science and Engineering Student
 
 ---
 
-\<p align="center">   \<b>💚 Stay Fit. Stay Strong. Stay Healthy.\</b> \</p>
+<p align="center">
 
-\<p align="center">   ⭐ If you like this project, consider giving this repository a star! \</p>
+**💚 Stay Fit. Stay Strong. Stay Healthy.**
+
+⭐ If you like this project, don't forget to star the repository!
+
+</p>
