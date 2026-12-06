@@ -2,75 +2,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FitLife | Member Dashboard</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101310;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303930}
-.logo{font-size:27px;font-weight:800;color:#b5f532}
-button{background:#b5f532;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer}
-main{max-width:1200px;margin:auto;padding:35px 5%}
-.welcome{background:#1b2519;padding:30px;border:1px solid #303930;border-radius:16px}
-.green{color:#b5f532}
-h2{margin:32px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{display:block;background:#191f19;border:1px solid #303930;border-radius:14px;padding:25px;text-decoration:none;color:white;transition:.2s}
-.card:hover{border-color:#b5f532;transform:translateY(-3px)}
-.card h3{color:#b5f532;margin-top:0}
-.card p{color:#aab3a8}
-footer{text-align:center;color:#899389;padding:30px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Member Dashboard</title>
+
+    <script src="js/admin-guard.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101410;
+            color: #f4f7f1;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #171d17;
+            padding: 30px 20px;
+            border-right: 1px solid #303a30;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #b5f532;
+        }
+
+        .menu-title {
+            color: #899389;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #c2cbc1;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293323;
+            color: #b5f532;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 45px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome .eyebrow {
+            color: #b5f532;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #9ba69a;
+            line-height: 1.6;
+        }
+
+        .profile-card {
+            background: linear-gradient(120deg, #202c1c, #192019);
+            border: 1px solid #384633;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 35px;
+        }
+
+        .profile-card h2 {
+            color: #b5f532;
+            margin-bottom: 10px;
+        }
+
+        .profile-card p {
+            color: #bdc7bb;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #191f19;
+            border: 1px solid #303a30;
+            border-radius: 15px;
+            padding: 27px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #b5f532;
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #9ba69a;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+            margin-bottom: 22px;
+        }
+
+        .card a {
+            display: inline-block;
+            text-decoration: none;
+            background: #b5f532;
+            color: #11170d;
+            font-weight: bold;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        .card a:hover {
+            background: #d0ff69;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                position: static;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header>
-    <div class="logo">FITLIFE.</div>
-    <button onclick="logout()">Logout</button>
-</header>
 
-<main>
-    <section class="welcome">
-        <h1>Welcome, <span class="green" id="memberName">Member</span>!</h1>
-        <p>Your fitness journey starts here.</p>
-        <p>Account Type: <strong class="green">MEMBER</strong></p>
-    </section>
+    <aside class="sidebar">
+        <div class="logo">FIT<span>LIFE</span></div>
 
-    <h2>Your Fitness Center</h2>
-    <section class="grid">
-        <a class="card" href="trainers.html">
-            <h3>Trainers</h3>
-            <p>View your fitness trainers.</p>
+        <p class="menu-title">MEMBER MENU</p>
+
+        <a href="member-dashboard.html" class="active">
+            &#9632; Dashboard
         </a>
-        <a class="card" href="workouts.html">
-            <h3>Workouts</h3>
-            <p>Explore available workout programs.</p>
+
+        <a href="trainers.html">
+            &#9826; Trainers
         </a>
-        <a class="card" href="payments.html">
-            <h3>Payments</h3>
-            <p>View payment information.</p>
+
+        <a href="workouts.html">
+            &#9635; Workouts
         </a>
-    </section>
-</main>
 
-<footer>FitLife Fitness Management System | 2026</footer>
+        <a href="payments.html">
+            &#8377; Payments
+        </a>
 
-<script>
-const user = JSON.parse(localStorage.getItem("fitlifeUser") || "null");
+        <div class="sidebar-bottom">
+            <a href="#" id="logoutBtn">
+                &#8617; Logout
+            </a>
+        </div>
+    </aside>
 
-if (!user) {
-    location.replace("auth.html");
-} else if (String(user.role).toUpperCase() !== "MEMBER") {
-    location.replace("admin-dashboard.html");
-} else {
-    document.getElementById("memberName").textContent = user.name || "Member";
-}
+    <main class="main-content">
 
-function logout() {
-    localStorage.removeItem("fitlifeUser");
-    location.href = "auth.html";
-}
-</script>
+        <section class="welcome">
+            <p class="eyebrow">FITLIFE / MEMBER AREA</p>
+
+            <h1>Welcome, <span id="memberName">Member</span>!</h1>
+
+            <p class="subtitle">
+                Your fitness journey starts here. Explore your trainers,
+                workouts and payment information.
+            </p>
+        </section>
+
+        <section class="profile-card">
+            <h2>Welcome to FitLife!</h2>
+            <p>
+                Stay active, follow your workout programs and keep track
+                of your fitness membership.
+            </p>
+        </section>
+
+        <h2 class="section-title">Explore FitLife</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">&#9826;</div>
+                <h3>Our Trainers</h3>
+                <p>
+                    View available fitness trainers and learn about
+                    their experience.
+                </p>
+                <a href="trainers.html">View Trainers</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">&#127947;</div>
+                <h3>Workout Programs</h3>
+                <p>
+                    Explore available workout programs and fitness
+                    routines.
+                </p>
+                <a href="workouts.html">View Workouts</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">&#8377;</div>
+                <h3>My Payments</h3>
+                <p>
+                    View payment records and membership transaction
+                    information.
+                </p>
+                <a href="payments.html">View Payments</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const user = JSON.parse(
+            localStorage.getItem("fitlifeUser") || "null"
+        );
+
+        if (user) {
+            document.getElementById("memberName").textContent =
+                user.name || "Member";
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            localStorage.removeItem("fitlifeUser");
+            window.location.replace("auth.html");
+        });
+    </script>
+
 </body>
 </html>
