@@ -1,8 +1,4 @@
 
-// ======================================
-// FITLIFE LOGIN AND REGISTER
-// ======================================
-
 const API_URL = "https://fitlife-1-znar.onrender.com/api/auth";
 
 const loginTab = document.getElementById("loginTab");
@@ -12,8 +8,7 @@ const registerForm = document.getElementById("registerForm");
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
 
-// SWITCH TO LOGIN
-loginTab.addEventListener("click", function () {
+loginTab.addEventListener("click", () => {
     loginForm.classList.remove("hidden");
     registerForm.classList.add("hidden");
     loginTab.classList.add("active");
@@ -22,8 +17,7 @@ loginTab.addEventListener("click", function () {
     formSubtitle.textContent = "Login to continue your fitness journey.";
 });
 
-// SWITCH TO REGISTER
-registerTab.addEventListener("click", function () {
+registerTab.addEventListener("click", () => {
     registerForm.classList.remove("hidden");
     loginForm.classList.add("hidden");
     registerTab.classList.add("active");
@@ -32,39 +26,24 @@ registerTab.addEventListener("click", function () {
     formSubtitle.textContent = "Create your account and start your transformation.";
 });
 
-// SHOW / HIDE PASSWORD
-document.querySelectorAll(".toggle-password").forEach(function (button) {
-    button.addEventListener("click", function () {
-        const input = document.getElementById(
-            button.getAttribute("data-target")
-        );
-
-        if (input.type === "password") {
-            input.type = "text";
-            button.textContent = "Hide";
-        } else {
-            input.type = "password";
-            button.textContent = "Show";
-        }
+document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.target);
+        input.type = input.type === "password" ? "text" : "password";
+        button.textContent = input.type === "password" ? "Show" : "Hide";
     });
 });
 
 // LOGIN
-loginForm.addEventListener("submit", async function (event) {
+loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     const message = document.getElementById("loginMessage");
 
-    if (!email || !password) {
-        message.style.color = "#ff7777";
-        message.textContent = "Please enter all login details.";
-        return;
-    }
-
-    message.style.color = "#b5f532";
     message.textContent = "Logging in...";
+    message.style.color = "#b5f532";
 
     try {
         const response = await fetch(`${API_URL}/login`, {
@@ -81,36 +60,31 @@ loginForm.addEventListener("submit", async function (event) {
 
         const role = String(data.role || "MEMBER").toUpperCase();
 
-        const user = {
+        localStorage.setItem("fitlifeUser", JSON.stringify({
             id: data.id,
             name: data.name,
             email: data.email,
             role: role
-        };
+        }));
 
-        localStorage.setItem("fitlifeUser", JSON.stringify(user));
-
+        message.textContent = "Login successful!";
         message.style.color = "#b5f532";
-        message.textContent = "Login successful! Welcome to FitLife.";
 
-        // ADMIN AND MEMBER REDIRECT SEPARATELY
-        setTimeout(function () {
-            if (role === "ADMIN") {
-                window.location.href = "admin-dashboard.html";
-            } else {
-                window.location.href = "index.html";
-            }
-        }, 700);
+        setTimeout(() => {
+            window.location.href =
+                role === "ADMIN"
+                    ? "admin-dashboard.html"
+                    : "member-dashboard.html";
+        }, 500);
 
     } catch (error) {
+        message.textContent = error.message;
         message.style.color = "#ff7777";
-        message.textContent =
-            error.message || "Unable to connect to the server.";
     }
 });
 
-// REGISTER - PUBLIC REGISTRATION IS MEMBER ONLY
-registerForm.addEventListener("submit", async function (event) {
+// REGISTER - MEMBERS ONLY
+registerForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const name = document.getElementById("fullName").value.trim();
@@ -120,34 +94,31 @@ registerForm.addEventListener("submit", async function (event) {
     const message = document.getElementById("registerMessage");
 
     if (name.length < 3) {
-        message.style.color = "#ff7777";
-        message.textContent = "Please enter a valid full name.";
+        message.textContent = "Enter a valid full name.";
         return;
     }
 
     if (password.length < 8) {
-        message.style.color = "#ff7777";
         message.textContent = "Password must contain at least 8 characters.";
         return;
     }
 
     if (password !== confirmPassword) {
-        message.style.color = "#ff7777";
         message.textContent = "Passwords do not match.";
         return;
     }
 
     message.style.color = "#b5f532";
-    message.textContent = "Creating your account...";
+    message.textContent = "Creating account...";
 
     try {
         const response = await fetch(`${API_URL}/register`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password,
+                name,
+                email,
+                password,
                 role: "MEMBER"
             })
         });
@@ -160,25 +131,19 @@ registerForm.addEventListener("submit", async function (event) {
 
         message.style.color = "#b5f532";
         message.textContent = "Registration successful! Please login.";
-
         registerForm.reset();
 
-        setTimeout(function () {
-            loginTab.click();
-        }, 1200);
+        setTimeout(() => loginTab.click(), 1000);
 
     } catch (error) {
         message.style.color = "#ff7777";
-        message.textContent =
-            error.message || "Unable to connect to the server.";
+        message.textContent = error.message;
     }
 });
 
-// FORGOT PASSWORD
-document.getElementById("forgotPassword").addEventListener("click", function (event) {
+document.getElementById("forgotPassword").addEventListener("click", event => {
     event.preventDefault();
-
     alert("Password recovery is not available yet. Please contact the administrator.");
 });
 
-console.log("FitLife Authentication Connected!");
+console.log("FitLife authentication ready.");

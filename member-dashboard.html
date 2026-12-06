@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitLife | Member Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101310;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303930}
+.logo{font-size:27px;font-weight:800;color:#b5f532}
+button{background:#b5f532;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:35px 5%}
+.welcome{background:#1b2519;padding:30px;border:1px solid #303930;border-radius:16px}
+.green{color:#b5f532}
+h2{margin:32px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:block;background:#191f19;border:1px solid #303930;border-radius:14px;padding:25px;text-decoration:none;color:white;transition:.2s}
+.card:hover{border-color:#b5f532;transform:translateY(-3px)}
+.card h3{color:#b5f532;margin-top:0}
+.card p{color:#aab3a8}
+footer{text-align:center;color:#899389;padding:30px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">FITLIFE.</div>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<main>
+    <section class="welcome">
+        <h1>Welcome, <span class="green" id="memberName">Member</span>!</h1>
+        <p>Your fitness journey starts here.</p>
+        <p>Account Type: <strong class="green">MEMBER</strong></p>
+    </section>
+
+    <h2>Your Fitness Center</h2>
+    <section class="grid">
+        <a class="card" href="trainers.html">
+            <h3>Trainers</h3>
+            <p>View your fitness trainers.</p>
+        </a>
+        <a class="card" href="workouts.html">
+            <h3>Workouts</h3>
+            <p>Explore available workout programs.</p>
+        </a>
+        <a class="card" href="payments.html">
+            <h3>Payments</h3>
+            <p>View payment information.</p>
+        </a>
+    </section>
+</main>
+
+<footer>FitLife Fitness Management System | 2026</footer>
+
+<script>
+const user = JSON.parse(localStorage.getItem("fitlifeUser") || "null");
+
+if (!user) {
+    location.replace("auth.html");
+} else if (String(user.role).toUpperCase() !== "MEMBER") {
+    location.replace("admin-dashboard.html");
+} else {
+    document.getElementById("memberName").textContent = user.name || "Member";
+}
+
+function logout() {
+    localStorage.removeItem("fitlifeUser");
+    location.href = "auth.html";
+}
+</script>
+</body>
+</html>
